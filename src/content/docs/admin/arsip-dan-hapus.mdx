@@ -1,0 +1,104 @@
+---
+title: Arsip, pulihkan, dan hapus akun
+description: Kapan akun bisa dihapus, kapan hanya bisa diarsipkan, dan cara memulihkannya.
+peran: admin
+fakta: ["2.4.2", "4.8"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Akun yang punya riwayat hanya bisa diarsipkan. Akun tanpa riwayat bermakna bisa dihapus permanen.
+
+Akun arsip tidak bisa masuk dan hilang dari daftar, tetapi riwayatnya tetap dan bisa dipulihkan. Hanya Admin yang bisa mengarsipkan, memulihkan, dan menghapus akun.
+
+## Arsip atau hapus
+
+| | Arsipkan | Hapus |
+|---|---|---|
+| Untuk akun | Semua akun, kecuali akun sendiri dan Admin aktif terakhir | Akun tanpa riwayat bermakna |
+| Riwayat | Tetap tersimpan | Hilang permanen |
+| Bisa dikembalikan | Ya, lewat <Ui>Pulihkan</Ui> | Tidak |
+| Sesi yang sedang berjalan | Langsung keluar | Akun tidak ada lagi |
+
+## Mengarsipkan satu akun
+
+<Steps>
+
+1. Tekan <Ui>Arsipkan</Ui> di baris akun, atau di Profil siswa.
+
+2. Baca peringatannya. Bila siswa masih punya peminjaman belum selesai atau sanksi aktif, jendela menampilkan peringatan.
+
+3. Isi <Ui>Alasan</Ui> bila perlu. Boleh kosong.
+
+4. Tekan <Ui>Arsipkan</Ui>.
+
+</Steps>
+
+<Shot id="40" />
+
+Muncul notifikasi <Ui>Akun diarsipkan</Ui>. Akun boleh diarsipkan walau masih punya pinjaman atau sanksi.
+
+## Mengarsipkan satu kelas
+
+<Steps>
+
+1. Tekan <Ui>Arsipkan kelas</Ui> di atas tabel. Bila penyaring sedang memilih tepat satu kelas, isiannya terisi otomatis.
+
+2. Isi <Ui>Tingkat</Ui>. Pilih <Ui>Jurusan</Ui> dan <Ui>Rombel</Ui> bila perlu.
+
+3. Baca <Ui>Pratinjau</Ui>: nama kelas, jumlah siswa yang diarsipkan, dan siswa yang dilewati.
+
+4. Isi <Ui>Alasan</Ui>, lalu ketik nama kelas di <Ui>Ketik nama kelas di pratinjau</Ui>.
+
+5. Tekan <Ui>Arsipkan kelas</Ui>.
+
+</Steps>
+
+<Shot id="41" />
+
+Siswa yang masih punya peminjaman atau permintaan belum selesai, atau sanksi aktif, dilewati. Namanya tercantum di notifikasi.
+
+## Memulihkan akun
+
+<Steps>
+
+1. Buka tab <Ui>Arsip</Ui>, atau Profil siswa.
+
+2. Tekan <Ui>Pulihkan</Ui>.
+
+3. Isi <Ui>Alasan</Ui> bila perlu.
+
+4. Tekan <Ui>Pulihkan</Ui>.
+
+</Steps>
+
+<Shot id="42" />
+
+Muncul notifikasi <Ui>Akun dipulihkan</Ui>. Akun masuk dengan kata sandi lamanya dan wajib menggantinya saat itu juga.
+
+## Menghapus akun
+
+Tombol <Ui>Hapus</Ui> hanya tampil untuk akun tanpa riwayat bermakna.
+
+<Steps>
+
+1. Tekan <Ui>Hapus</Ui>.
+
+2. Periksa nama, nama pengguna, dan peran di jendela <Ui>Hapus akun</Ui>.
+
+3. Ketik nama pengguna di <Ui>Ketik ulang nama pengguna</Ui>.
+
+4. Tekan <Ui>Hapus akun</Ui>.
+
+</Steps>
+
+<Shot id="43" />
+
+Muncul notifikasi <Ui>Akun dihapus</Ui>. Untuk menghapus banyak akun sekaligus, baca [Hapus massal](/admin/hapus-massal/).
+
+## Kalau tidak berhasil
+
+Bila tombol <Ui>Hapus</Ui> tidak tampil, akun itu punya riwayat. Arsipkan saja. Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

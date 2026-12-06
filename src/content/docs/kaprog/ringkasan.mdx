@@ -1,0 +1,39 @@
+---
+title: Membaca Ringkasan
+description: Arti angka dan grafik di halaman Ringkasan.
+peran: kaprog
+fakta: ["2.3.2"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+
+<Ui>Ringkasan</Ui> menampilkan keadaan aset TKJ saat ini, dihitung langsung dari data. Halaman ini hanya baca, untuk Kaprog dan Admin.
+
+<Shot id="35" />
+
+## Angka ringkas
+
+| Angka | Artinya |
+|---|---|
+| <Ui>Aset tersedia</Ui> | Siap dipinjam dan layak. |
+| <Ui>Sedang dipinjam</Ui> | Sudah diserahkan ke siswa. |
+| <Ui>Menunggu pemeriksaan</Ui> | Sudah diterima, belum diperiksa. |
+| <Ui>Perlu tindak lanjut</Ui> | Rusak, sudah diteruskan Toolman. |
+
+Aset tersedia hanya menghitung unit yang layak dan tidak sedang dialokasikan. Unit terpasang tetap dan unit rusak tidak dihitung.
+
+## Grafik
+
+| Grafik | Yang dihitung |
+|---|---|
+| <Ui>Aset per status</Ui> | Jumlah unit aktif. |
+| <Ui>Aset per kondisi</Ui> | Jumlah unit aktif. |
+| <Ui>Peminjaman per bulan</Ui> | Transaksi yang disetujui, 6 bulan terakhir. |
+| <Ui>5 barang paling sering dipinjam</Ui> | Unit pada transaksi yang disetujui, sejak awal. |
+| <Ui>Keterlambatan dan kerusakan per bulan</Ui> | Unit menurut bulan diterima kembali, 6 bulan terakhir. Dua seri: <Ui>Terlambat</Ui> dan <Ui>Rusak</Ui>. |
+
+## Setelah itu
+
+Bila angka Perlu tindak lanjut lebih dari 0, buka [Menindaklanjuti kerusakan](/kaprog/tindak-lanjut/).

@@ -1,0 +1,105 @@
+---
+/*
+ * "Apakah halaman ini membantu?" Jawaban hanya disimpan di browser (localStorage),
+ * tidak dikirim ke mana pun. Tanpa JS komponen ini tersembunyi.
+ */
+---
+
+<section class="membantu" data-membantu data-pagefind-ignore hidden aria-labelledby="judul-membantu">
+	<p id="judul-membantu" class="tanya">Apakah halaman ini membantu?</p>
+	<div class="tombol">
+		<button type="button" data-jawab="ya" aria-pressed="false">Ya</button>
+		<button type="button" data-jawab="tidak" aria-pressed="false">Tidak</button>
+	</div>
+	<p class="balas" aria-live="polite" data-balas></p>
+	<p class="balas" data-saran-tidak hidden>
+		Coba <a href="/rujukan/pesan/">Cari pesan galat</a>, atau tanyakan ke Toolman di bengkel.
+	</p>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-membantu]').forEach((akar) => {
+		const kunci = 'pakat-membantu:' + location.pathname;
+		const tombol = [...akar.querySelectorAll<HTMLButtonElement>('[data-jawab]')];
+		const balas = akar.querySelector<HTMLElement>('[data-balas]')!;
+		const saran = akar.querySelector<HTMLElement>('[data-saran-tidak]')!;
+
+		const baca = (): string | null => {
+			try {
+				return JSON.parse(localStorage.getItem(kunci) ?? 'null')?.jawab ?? null;
+			} catch {
+				return null;
+			}
+		};
+		const tampil = (jawab: string | null, baru: boolean) => {
+			tombol.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.jawab === jawab)));
+			saran.hidden = jawab !== 'tidak';
+			if (!jawab) balas.textContent = '';
+			else if (baru) balas.textContent = 'Terima kasih. Jawabanmu tersimpan di browser ini.';
+			else balas.textContent = 'Kamu pernah menjawab halaman ini. Tekan tombol lain untuk mengubahnya.';
+		};
+
+		try {
+			localStorage.setItem('pakat-uji', '1');
+			localStorage.removeItem('pakat-uji');
+		} catch {
+			return; // penyimpanan browser tidak tersedia: tetap tersembunyi
+		}
+
+		akar.hidden = false;
+		tampil(baca(), false);
+		tombol.forEach((b) =>
+			b.addEventListener('click', () => {
+				const jawab = b.dataset.jawab!;
+				localStorage.setItem(kunci, JSON.stringify({ jawab, waktu: new Date().toISOString() }));
+				tampil(jawab, true);
+			}),
+		);
+	});
+</script>
+
+<style>
+	.membantu {
+		margin-top: 2.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rule);
+	}
+	.tanya {
+		font-weight: 700;
+		color: var(--ink);
+	}
+	.tombol {
+		display: flex;
+		gap: 0.5rem;
+	}
+	.tombol > *,
+	.membantu > * {
+		margin: 0 !important;
+	}
+	.tombol {
+		margin-top: 0.5rem !important;
+	}
+	button {
+		min-height: 2.75rem;
+		min-width: 5.5rem;
+		padding: 0 1rem;
+		border: 2px solid var(--link);
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--link);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	button[aria-pressed='true'] {
+		background: var(--brand);
+		color: var(--brand-ink);
+	}
+	.balas {
+		margin-top: 0.5rem !important;
+		color: var(--ink-soft);
+	}
+	[hidden] {
+		display: none !important;
+	}
+</style>

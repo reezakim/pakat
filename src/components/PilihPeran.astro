@@ -1,0 +1,105 @@
+---
+const pilihan = [
+	{ id: 'siswa', nama: 'Siswa', ket: 'Pinjam, minta, kembalikan', href: '/siswa/' },
+	{ id: 'toolman', nama: 'Toolman', ket: 'Meja Toolman dan antrean', href: '/toolman/' },
+	{ id: 'kaprog', nama: 'Kaprog', ket: 'Ringkasan dan tindak lanjut', href: '/kaprog/' },
+	{ id: 'admin', nama: 'Admin', ket: 'Akun dan data master', href: '/admin/' },
+];
+---
+
+<nav class="pilih-peran" aria-labelledby="judul-pilih-peran">
+	<h2 id="judul-pilih-peran">Saya ...</h2>
+	<ul>
+		{
+			pilihan.map((p) => (
+				<li data-peran={p.id}>
+					<a href={p.href} class="pakat-plain">
+						<span class="port" aria-hidden="true" />
+						<span class="teks">
+							<span class="nama">{p.nama}</span>
+							<span class="ket">{p.ket}</span>
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	.pilih-peran h2 {
+		font-size: var(--sl-text-h3);
+		margin-top: 1.5rem;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
+		padding: 0;
+		margin-top: 0.6rem !important;
+		list-style: none;
+	}
+	@media (min-width: 50em) {
+		ul {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	li {
+		margin: 0 !important;
+	}
+	a {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		height: 100%;
+		min-height: 4.25rem;
+		padding: 0.7rem 0.75rem;
+		border: 1px solid var(--rule);
+		border-radius: var(--radius);
+		background: var(--panel);
+		color: var(--ink);
+		text-decoration: none;
+		transition: background-color 150ms, border-color 150ms;
+	}
+	a:hover {
+		background: var(--tint);
+		border-color: var(--warna);
+	}
+	/* Port patch panel: kotak kecil berwarna pasangan kabel */
+	.port {
+		flex: none;
+		width: 0.85rem;
+		height: 2.25rem;
+		margin-top: 0.1rem;
+		border-radius: 3px;
+		background: repeating-linear-gradient(
+			180deg,
+			var(--warna) 0 0.45rem,
+			var(--panel) 0.45rem 0.6rem
+		);
+		box-shadow: 0 0 0 1px var(--warna);
+	}
+	.teks {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		min-width: 0;
+	}
+	.nama {
+		font-weight: 750;
+		font-size: 1.125rem;
+		line-height: 1.2;
+	}
+	.ket {
+		font-size: var(--sl-text-sm);
+		color: var(--ink-soft);
+		line-height: 1.35;
+	}
+	.teks > * {
+		margin: 0 !important;
+	}
+	[data-peran='siswa'] { --warna: var(--role-siswa); --tint: var(--tint-siswa); }
+	[data-peran='toolman'] { --warna: var(--role-toolman); --tint: var(--tint-toolman); }
+	[data-peran='kaprog'] { --warna: var(--role-kaprog); --tint: var(--tint-kaprog); }
+	[data-peran='admin'] { --warna: var(--role-admin); --tint: var(--tint-admin); }
+</style>

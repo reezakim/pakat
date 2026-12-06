@@ -1,0 +1,69 @@
+---
+title: Mengelola akun siswa
+description: Melihat, membuat, dan mengubah akun siswa di menu Pengguna.
+peran: toolman
+fakta: ["2.2.12", "1.5", "5.2.9"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Toolman bisa melihat, membuat, dan mengubah akun siswa di menu <Ui>Pengguna</Ui>. Mengarsipkan, memulihkan, dan menghapus akun hanya bisa dilakukan Admin.
+
+Toolman hanya melihat akun siswa yang aktif.
+
+<Shot id="33" />
+
+## Mencari siswa
+
+Tabel menampilkan <Ui>Foto</Ui>, <Ui>Nama</Ui>, <Ui>Nama pengguna</Ui>, <Ui>Peran</Ui>, <Ui>Kelas</Ui>, dan <Ui>Terakhir masuk</Ui>.
+
+Saring dengan <Ui>Tingkat</Ui>, <Ui>Jurusan</Ui>, dan <Ui>Rombel</Ui>. Satu klik langsung menyaring. Penyaring <Ui>Kelas belum rapi</Ui> menampilkan akun yang kelasnya tidak terbaca.
+
+## Membuat akun siswa
+
+<Steps>
+
+1. Tekan <Ui>Buat akun</Ui>.
+
+2. Isi <Ui>Nama</Ui> dan <Ui>Nama pengguna</Ui>. Nama pengguna dipakai untuk masuk, berisi huruf, angka, titik, dan garis.
+
+3. Isi <Ui>Kata sandi</Ui>, minimal 10 karakter.
+
+4. Isi <Ui>Kelas</Ui>, misalnya XI TKJ 1. Bantuan di bawah kolom menunjukkan apakah kelasnya terbaca.
+
+5. Bila ada, isi <Ui>NIS</Ui> dan <Ui>Foto profil</Ui>.
+
+6. Tekan <Ui>Buat</Ui>.
+
+</Steps>
+
+Akun baru wajib mengganti kata sandi saat pertama masuk.
+
+## Mengubah akun siswa
+
+Tekan <Ui>Ubah</Ui> pada baris siswa. Yang bisa diubah: nama, kelas, NIS, foto, dan kata sandi. <Ui>Nama pengguna</Ui> terkunci.
+
+Kosongkan kolom kata sandi bila tidak diganti.
+
+## Siswa lupa kata sandi
+
+Tekan <Ui>Ubah</Ui>, isi kata sandi baru, lalu simpan. Berikan kata sandi itu ke siswa. Siswa wajib menggantinya saat masuk.
+
+## Melihat profil siswa
+
+Tekan <Ui>Profil</Ui> untuk melihat riwayat pinjam, keterlambatan, sanksi, dan kerusakan siswa. Dari halaman ini, sanksi juga bisa dicabut. Baca [Mencabut sanksi](/toolman/sanksi/).
+
+## Kalau tidak berhasil
+
+<Galat pesan="Kelas wajib diisi untuk akun siswa." penyebab="Kolom Kelas kosong.">
+Isi kelas seperti XI TKJ 1.
+</Galat>
+
+<Galat pesan="NIS ini sudah dipakai akun lain, hubungi Toolman." penyebab="NIS yang sama sudah tercatat di akun lain.">
+Cari akun yang memakai NIS itu dan periksa mana yang benar.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

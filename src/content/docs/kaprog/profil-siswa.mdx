@@ -1,0 +1,31 @@
+---
+title: Melihat profil siswa
+description: Melihat riwayat pinjam, keterlambatan, sanksi, dan kerusakan seorang siswa.
+peran: kaprog
+fakta: ["2.3.4"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+
+Buka <Ui>Pengguna</Ui>, cari siswanya, lalu tekan <Ui>Profil</Ui>. Halaman <Ui>Profil siswa</Ui> menampilkan riwayat lengkap siswa itu.
+
+Kaprog hanya bisa melihat. Tombol <Ui>Buat akun</Ui> dan <Ui>Ubah</Ui> tidak tersedia untuk Kaprog.
+
+<Shot id="34" />
+
+## Isi Profil siswa
+
+- Data akun: <Ui>Nama</Ui>, <Ui>Kelas</Ui>, <Ui>NIS</Ui>, dan <Ui>Status akun</Ui>.
+- Angka: <Ui>Kali meminjam</Ui>, <Ui>Unit terlambat</Ui>, dan <Ui>Unit rusak</Ui>.
+- <Ui>Riwayat pinjam dan minta</Ui>: barang, unit atau jumlah, waktu diajukan, dan status.
+- <Ui>Riwayat terlambat</Ui>.
+- <Ui>Sanksi</Ui>: barang dan transaksi yang terlambat, kapan sanksi mulai dan selesai, dan siapa yang mencabutnya bila dicabut.
+- <Ui>Riwayat kerusakan</Ui>.
+
+Bila suatu bagian kosong, tertulis misalnya <Ui>Siswa ini tidak pernah kena sanksi.</Ui>
+
+## Mencari siswa
+
+Saring dengan <Ui>Tingkat</Ui>, <Ui>Jurusan</Ui>, dan <Ui>Rombel</Ui>. Hanya akun siswa yang aktif yang tampil.

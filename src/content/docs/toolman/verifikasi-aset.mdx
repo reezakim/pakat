@@ -1,0 +1,56 @@
+---
+title: Memverifikasi aset
+description: Memastikan kondisi fisik aset bertanda Perlu verifikasi supaya bisa dipinjam.
+peran: toolman
+fakta: ["2.2.10", "5.2.6"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Periksa fisik unitnya, lalu tekan <Ui>Verifikasi</Ui> dan pilih kondisinya. Aset bertanda <Ui>Perlu verifikasi</Ui> tidak bisa dipinjam dan tidak dihitung di Katalog siswa sampai diverifikasi.
+
+## Kapan aset perlu diverifikasi
+
+- Aset berasal dari impor data.
+- Aset baru dibuat untuk jenis bertipe teknis, dan pabrikan serta modelnya kosong.
+
+## Langkah
+
+<Steps>
+
+1. Tekan <Ui>Verifikasi</Ui> di antrean <Ui>Perlu verifikasi</Ui>. Tombol yang sama ada di menu <Ui>Aset</Ui>.
+
+2. Jendela menampilkan nama barang dan kondisi yang tercatat. Periksa unitnya secara fisik.
+
+3. Pilih <Ui>Kondisi fisik sekarang</Ui>: <Ui>Baik</Ui>, <Ui>Kurang baik</Ui>, atau <Ui>Rusak berat</Ui>.
+
+4. Bila perlu, isi <Ui>Catatan (opsional)</Ui>. Catatan ditambahkan di bawah catatan aset yang sudah ada.
+
+5. Tekan <Ui>Verifikasi</Ui>.
+
+</Steps>
+
+<Shot id="29" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Aset diverifikasi</Ui>. Unit dengan kondisi Baik atau Kurang baik bisa dipinjam.
+
+Unit rusak berat tetap tidak bisa dipinjam. Bila statusnya Tersedia, statusnya berubah menjadi <Ui>Tidak dapat dipakai</Ui>.
+
+Di menu <Ui>Aset</Ui>, penyaring <Ui>Perlu verifikasi</Ui> menampilkan semua aset yang belum diverifikasi.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Aset ini sudah diverifikasi." penyebab="Aset sudah diverifikasi, mungkin oleh petugas lain.">
+Muat ulang halaman.
+</Galat>
+
+<Galat pesan="Pilih kondisi." penyebab="Kondisi belum dipilih.">
+Pilih kondisi sesuai pemeriksaan fisik.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

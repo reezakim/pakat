@@ -1,0 +1,83 @@
+---
+/* Kotak cari halaman depan. Dengan JS membuka pencarian situs; tanpa JS mengirim ke Cari pesan. */
+---
+
+<form class="kotak-cari" action="/rujukan/pesan/" method="get" role="search" data-kotak-cari>
+	<label for="cari-depan">Cari panduan</label>
+	<div class="baris">
+		<input
+			id="cari-depan"
+			name="q"
+			type="search"
+			autocomplete="off"
+			placeholder="Contoh: terlambat, Keranjang penuh"
+		/>
+		<button type="submit">Cari</button>
+	</div>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-kotak-cari]');
+	const input = form?.querySelector<HTMLInputElement>('input');
+	form?.addEventListener('submit', (e) => {
+		const tombol = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+		if (!tombol || tombol.disabled) return;
+		e.preventDefault();
+		const q = input?.value.trim() ?? '';
+		tombol.click();
+		const isi = (n = 0) => {
+			const kolom = document.querySelector<HTMLInputElement>('#starlight__search input');
+			if (kolom) {
+				kolom.value = q;
+				kolom.dispatchEvent(new Event('input', { bubbles: true }));
+				kolom.focus();
+			} else if (n < 40) {
+				setTimeout(() => isi(n + 1), 50);
+			}
+		};
+		if (q) isi();
+	});
+</script>
+
+<style>
+	.kotak-cari {
+		margin-top: 0;
+	}
+	label {
+		display: block;
+		font-weight: 700;
+		margin-bottom: 0.35rem;
+	}
+	.baris > * {
+		margin: 0 !important;
+	}
+	.baris {
+		display: flex;
+		gap: 0.5rem;
+	}
+	input {
+		flex: 1;
+		min-width: 0;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 2px solid var(--sl-color-gray-4);
+		border-radius: var(--radius-sm);
+		background: var(--panel);
+		color: var(--ink);
+		font: inherit;
+	}
+	input:focus-visible {
+		border-color: var(--link);
+	}
+	button {
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: var(--brand);
+		color: var(--brand-ink);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+</style>

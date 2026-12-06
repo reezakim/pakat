@@ -1,0 +1,69 @@
+---
+title: Masuk ke PIKAT
+description: Cara login ke PIKAT dengan nama pengguna dan kata sandi dari kartu login.
+peran: semua
+fakta: ["1.2", "1.3", "1.4", "1.6"]
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+import { APP_URL } from '../../../config';
+
+Buka PIKAT, isi nama pengguna dan kata sandi dari kartu login, lalu tekan <Ui>Masuk</Ui>. Setelah itu kamu langsung sampai di halaman sesuai peranmu.
+
+## Langkah
+
+<Steps>
+
+1. Buka <a href={APP_URL}>PIKAT</a>, atau tekan tombol **Buka PIKAT** di bagian atas atau bawah halaman ini.
+
+2. Ketik nama pengguna di kolom <Ui>Nama pengguna</Ui>. Huruf besar dan kecil di nama pengguna tidak dibedakan.
+
+3. Ketik kata sandi di kolom <Ui>Kata sandi</Ui>.
+
+4. Tekan <Ui>Masuk</Ui>.
+
+</Steps>
+
+<Shot id="01" />
+
+## Halaman login siswa dan petugas
+
+PIKAT punya dua halaman login. Judulnya <Ui>Masuk sebagai siswa</Ui> dan <Ui>Masuk sebagai petugas</Ui>.
+
+Kedua halaman menerima semua akun yang aktif. Bila kamu siswa dan tidak sengaja masuk lewat halaman petugas, kamu tetap diarahkan ke halaman siswa. Begitu juga sebaliknya.
+
+Di bawah form ada tautan untuk pindah halaman: <Ui>Petugas sekolah? Masuk di sini</Ui> dan <Ui>Siswa? Masuk di sini</Ui>.
+
+<Shot id="02" />
+
+## Setelah itu
+
+- Akun baru langsung diminta mengganti kata sandi. Ikuti [Kata sandi dan ganti kata sandi pertama](/mulai/kata-sandi/).
+- Siswa sampai di <Ui>Katalog</Ui>.
+- Toolman dan Admin sampai di <Ui>Meja Toolman</Ui>.
+- Kaprog sampai di <Ui>Ringkasan</Ui>.
+
+Setelah beberapa saat tanpa aktivitas, atau saat browser ditutup, kamu perlu masuk lagi.
+
+Untuk keluar, buka menu pengguna lalu tekan <Ui>Keluar</Ui>.
+
+## Lupa kata sandi
+
+Tidak ada tautan lupa kata sandi di halaman login. Minta Toolman atau Admin mengisi kata sandi baru untuk akunmu. Saat masuk dengan kata sandi itu, kamu wajib menggantinya lagi.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Nama pengguna atau kata sandi salah, atau akun ini tidak bisa masuk lewat halaman ini." penyebab="Kata sandi salah, nama pengguna tidak ada, atau akun sudah diarsipkan. Ketiganya memakai pesan yang sama.">
+Ketik ulang dengan teliti, persis seperti di kartu login. Bila tetap gagal, minta Toolman atau Admin memeriksa akunmu.
+</Galat>
+
+<Shot id="03" />
+
+<Galat judul="Terlalu banyak permintaan" pesan="Silakan coba lagi dalam 45 detik." penyebab="Sudah 5 kali gagal dalam 1 menit dengan nama pengguna yang sama, atau ada 60 percobaan dalam 1 menit dari jaringan yang sama.">
+Tunggu sampai hitungannya habis. Pindah ke halaman login yang lain tidak menambah jatah percobaan.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

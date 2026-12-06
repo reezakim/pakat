@@ -1,0 +1,71 @@
+---
+title: Hapus massal dan gabungkan pabrikan
+description: Menghapus banyak data sekaligus dan menggabungkan pabrikan yang tercatat ganda.
+peran: admin
+fakta: ["2.4.4", "2.4.5"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Centang baris, pilih aksi massal <Ui>Hapus</Ui>, ketik jumlahnya, lalu tekan <Ui>Hapus permanen</Ui>. Data yang masih dipakai otomatis ditahan dan tidak ikut terhapus.
+
+Hapus massal ada di Pabrikan, Lokasi, Kategori, Tipe, Katalog, Aset, Stok, dan Pengguna. Hanya Admin yang bisa memakainya.
+
+## Hapus massal
+
+<Steps>
+
+1. Centang baris yang akan dihapus.
+
+2. Pilih aksi massal <Ui>Hapus</Ui>.
+
+3. Baca isi jendela: berapa yang bisa dihapus, berapa yang ditahan, dan alasan setiap data yang ditahan.
+
+4. Ketik jumlah data di kolom konfirmasi.
+
+5. Tekan <Ui>Hapus permanen</Ui>.
+
+</Steps>
+
+<Shot id="44" />
+
+<Aside type="danger">
+Data yang dihapus tidak bisa dikembalikan. Di menu Stok, semua catatan stok awal, penambahan, dan koreksinya ikut terhapus.
+</Aside>
+
+Tombol <Ui>Hapus permanen</Ui> nonaktif bila tidak ada yang bisa dihapus.
+
+## Kenapa data ditahan
+
+Data ditahan bila masih dipakai atau punya riwayat. Contoh alasannya: <Ui>masih dipakai katalog</Ui>, <Ui>masih dipakai aset</Ui>, <Ui>sedang dipinjam</Ui>, <Ui>pernah dipinjam atau diminta</Ui>, <Ui>punya laporan kerusakan</Ui>, dan <Ui>punya pergerakan stok</Ui>.
+
+Akun ditahan misalnya karena <Ui>punya peminjaman atau permintaan</Ui>, <Ui>punya sanksi</Ui>, atau <Ui>akun Anda sendiri</Ui>. Akun yang ditahan bisa diarsipkan. Baca [Arsip, pulihkan, dan hapus akun](/admin/arsip-dan-hapus/).
+
+## Gabungkan pabrikan
+
+Pakai ini bila satu pabrikan tercatat dua kali, misalnya dengan ejaan berbeda.
+
+<Steps>
+
+1. Di menu <Ui>Pabrikan</Ui>, tekan <Ui>Gabungkan ke...</Ui> pada pabrikan yang akan dihilangkan.
+
+2. Pilih <Ui>Pabrikan tujuan</Ui>.
+
+3. Baca <Ui>Pratinjau</Ui>: jumlah barang yang dipindah, dan barang yang bentrok karena sudah ada di tujuan.
+
+4. Ketik ulang nama pabrikan yang akan dihilangkan.
+
+5. Tekan <Ui>Gabungkan</Ui>.
+
+</Steps>
+
+<Shot id="45" />
+
+Semua barang dipindah ke pabrikan tujuan, lalu pabrikan asal dihapus permanen. Muncul notifikasi <Ui>Pabrikan digabung</Ui>.
+
+## Kalau tidak berhasil
+
+Arti pesan merah ada di [Cari pesan galat](/rujukan/pesan/).

@@ -1,0 +1,46 @@
+---
+export type PeranId = 'siswa' | 'toolman' | 'kaprog' | 'admin' | 'semua';
+interface Props {
+	peran: PeranId;
+}
+export const namaPeran: Record<PeranId, string> = {
+	siswa: 'Siswa',
+	toolman: 'Toolman',
+	kaprog: 'Kaprog',
+	admin: 'Admin',
+	semua: 'Semua peran',
+};
+const { peran } = Astro.props;
+---
+
+<p class="peran" data-peran={peran}>
+	<span class="titik" aria-hidden="true"></span>
+	<span><span class="sr-only">Untuk peran: </span>{namaPeran[peran]}</span>
+</p>
+
+<style>
+	.peran {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-top: 0.6rem;
+		padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+		border: 1px solid var(--rule);
+		border-radius: 999px;
+		background: var(--tint);
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		color: var(--ink);
+	}
+	.titik {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--warna);
+	}
+	[data-peran='siswa'] { --warna: var(--role-siswa); --tint: var(--tint-siswa); }
+	[data-peran='toolman'] { --warna: var(--role-toolman); --tint: var(--tint-toolman); }
+	[data-peran='kaprog'] { --warna: var(--role-kaprog); --tint: var(--tint-kaprog); }
+	[data-peran='admin'] { --warna: var(--role-admin); --tint: var(--tint-admin); }
+	[data-peran='semua'] { --warna: var(--ink-soft); --tint: var(--panel-2); }
+</style>

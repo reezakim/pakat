@@ -1,0 +1,69 @@
+---
+title: Kenapa saya tidak bisa meminjam?
+description: Penyebab tombol Pinjam tidak muncul, notifikasi Belum bisa meminjam, dan barang yang tidak ada di Katalog.
+peran: siswa
+fakta: ["4.1", "4.5", "4.7", "5.1.2", "1.5", "2.1.2", "2.1.3"]
+---
+
+import Ui from '../../../components/Ui.astro';
+import Galat from '../../../components/Galat.astro';
+import Shot from '../../../components/Shot.astro';
+import PemecahMasalah from '../../../components/PemecahMasalah.astro';
+
+Biasanya karena salah satu dari lima hal: kamu terlambat atau kena sanksi, kamu sedang memegang barang jenis yang sama, unitnya habis, barangnya tidak tampil di Katalog, atau kata sandimu belum diganti.
+
+<PemecahMasalah />
+
+Atau cari keadaan yang paling mirip dengan yang kamu lihat.
+
+## Muncul notifikasi "Belum bisa meminjam"
+
+Notifikasi ini muncul saat kamu menekan <Ui>Pinjam</Ui>. Saat menekan <Ui>Minta</Ui>, judulnya <Ui>Belum bisa meminta</Ui>. Isinya menjelaskan penyebabnya.
+
+<Galat judul="Belum bisa meminjam" pesan="Kembalikan Router Mikrotik 951 hAP dulu, sudah terlambat." penyebab="Kamu masih memegang barang yang waktu kembalinya sudah lewat.">
+Kembalikan barangnya ke Toolman. Blokir lepas setelah Toolman menerimanya, tetapi sanksi 24 jam tercatat.
+</Galat>
+
+<Galat judul="Belum bisa meminjam" pesan="Kamu tidak bisa meminjam karena pernah terlambat mengembalikan Laptop Acer (PJM-20261207-0004). Tunggu 23:59:58 lagi, sampai Selasa, 8 Des 2026 pukul 07.30 WIB. Hanya Toolman yang bisa mencabutnya." penyebab="Sanksi 24 jam sedang berjalan.">
+Tunggu sampai waktu yang tertulis. Sanksi bisa dicabut lebih awal oleh Toolman atau Admin.
+</Galat>
+
+Penjelasan lengkapnya ada di [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/).
+
+## Tombol Pinjam tidak muncul di kartu barang
+
+Tombol <Ui>Pinjam</Ui> hanya muncul bila ada minimal 1 unit tersedia dan kamu tidak sedang memegang barang jenis itu.
+
+**Tombolnya berganti menjadi "Sudah kamu pinjam".** Kamu sedang memegang barang jenis itu. Satu siswa paling banyak memegang 1 unit per jenis barang. "Memegang" berarti pengajuanmu masih menunggu persetujuan, sudah disetujui, atau barangnya sedang kamu pinjam.
+
+Jenis itu bisa kamu pinjam lagi setelah Toolman menerima barangnya kembali. Jenis barang yang berbeda tetap boleh kamu pinjam.
+
+<Shot id="09" />
+
+**Kartu menampilkan "Semua unit sedang dipakai atau belum layak dipinjam."** Tidak ada unit yang bisa dipinjam sekarang. Unit bisa sedang dipinjam siswa lain, sedang diperbaiki, menunggu diperiksa, atau sudah dipilih untuk pengajuan lain.
+
+Lihat daftar peminjam di kartu untuk tahu sampai kapan unitnya dipakai. Coba lagi nanti.
+
+## Barang tidak ada di Katalog
+
+Barang tidak tampil di tab <Ui>Pinjam</Ui> bila:
+
+- barang itu tidak dibuka untuk dipinjam siswa, atau sedang dinonaktifkan;
+- barang itu bahan habis pakai, jadi ada di tab <Ui>Minta</Ui>;
+- semua unitnya masih menunggu diperiksa petugas, atau terpasang tetap di ruangan.
+
+Coba juga kata lain di <Ui>Cari barang</Ui>, atau pilih <Ui>Semua kategori</Ui>. Baca [Mencari barang di Katalog](/siswa/cari-barang/).
+
+## Keranjang penuh
+
+<Galat judul="Keranjang penuh" pesan="Paling banyak 20 barang sekali ajukan. Ajukan dulu, lalu pilih lagi." penyebab="Keranjang sudah berisi 20 barang.">
+Ajukan dulu barang yang ada di keranjang, lalu pilih lagi.
+</Galat>
+
+## Menu Katalog tidak bisa dibuka
+
+Bila setiap halaman membawamu kembali ke <Ui>Profil saya</Ui> dengan spanduk <Ui>Ganti kata sandi dulu</Ui>, kata sandimu belum diganti. Menu lain terbuka setelah kamu menggantinya. Baca [Kata sandi dan ganti kata sandi pertama](/mulai/kata-sandi/).
+
+## Masih belum ketemu
+
+Ketik sebagian pesan yang kamu lihat di [Cari pesan galat](/rujukan/pesan/). Bila tetap tidak ada, tanyakan ke Toolman.

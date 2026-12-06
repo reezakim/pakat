@@ -1,0 +1,283 @@
+/*
+ * PAKAT: token warna dan tipografi.
+ * Dunia visual: patch panel. Warna peran dari pasangan kabel T568B.
+ * Biru utama diambil dari logo TJKT dan SMKN 1 Katapang.
+ */
+
+/* Mode gelap */
+:root {
+	--ink: #e8edf4;
+	--ink-soft: #a8b3c3;
+	--paper: #0e141d;
+	--panel: #161f2b;
+	--panel-2: #1c2735;
+	--rule: #2a3647;
+	--rule-strong: #3b4a5e;
+	--link: #8ab4ff;
+	--brand: #8ab4ff;
+	--brand-ink: #0e141d;
+	--brand-tint: #182a45;
+
+	--role-siswa: #6ea2f5;
+	--role-toolman: #f5934d;
+	--role-kaprog: #5fc77a;
+	--role-admin: #cf9c6e;
+	--tint-siswa: #172640;
+	--tint-toolman: #33231a;
+	--tint-kaprog: #15301f;
+	--tint-admin: #2e241b;
+
+	--ok: #5fc77a;
+	--warn: #eab152;
+	--error: #ff8f85;
+	--error-bg: #2a1718;
+	--error-rule: #5a2a27;
+
+	--ui-bg: #223042;
+	--radius: 10px;
+	--radius-sm: 6px;
+
+	/* Peta ke variabel Starlight */
+	--sl-color-white: var(--ink);
+	--sl-color-gray-1: #d8dfe8;
+	--sl-color-gray-2: #c5cdd8;
+	--sl-color-gray-3: #9ca8b8;
+	--sl-color-gray-4: #6c7889;
+	--sl-color-gray-5: var(--rule);
+	--sl-color-gray-6: var(--panel);
+	--sl-color-black: var(--paper);
+
+	--sl-color-accent-low: var(--brand-tint);
+	--sl-color-accent: var(--brand);
+	--sl-color-accent-high: var(--link);
+	--sl-color-text: var(--ink);
+	--sl-color-text-accent: var(--link);
+	--sl-color-text-invert: var(--brand-ink);
+	--sl-color-bg: var(--paper);
+	--sl-color-bg-nav: var(--panel);
+	--sl-color-bg-sidebar: var(--panel);
+	--sl-color-bg-inline-code: var(--ui-bg);
+	--sl-color-hairline-light: var(--rule);
+	--sl-color-hairline: var(--rule);
+
+	--sl-font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+	--sl-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+	--sl-text-body: 1rem;
+	--sl-text-h1: 2rem;
+	--sl-text-h2: 1.5rem;
+	--sl-text-h3: 1.25rem;
+	--sl-text-h4: 1.0625rem;
+	--sl-text-h5: 1rem;
+	--sl-line-height: 1.65;
+	--sl-line-height-headings: 1.2;
+	--sl-content-width: 46rem;
+}
+
+/* Mode terang */
+:root[data-theme='light'] {
+	--ink: #172033;
+	--ink-soft: #4b5565;
+	--paper: #f4f6f9;
+	--panel: #ffffff;
+	--panel-2: #f7f9fc;
+	--rule: #dde2ea;
+	--rule-strong: #c3cbd7;
+	--link: #1a56c7;
+	--brand: #1a56c7;
+	--brand-ink: #ffffff;
+	--brand-tint: #e9f0fd;
+
+	--role-siswa: #2563eb;
+	--role-toolman: #e8680c;
+	--role-kaprog: #15924a;
+	--role-admin: #8a5a2e;
+	--tint-siswa: #ebf2fe;
+	--tint-toolman: #fdf1e7;
+	--tint-kaprog: #e8f6ee;
+	--tint-admin: #f5ede5;
+
+	--ok: #1f7a3d;
+	--warn: #9a5b00;
+	--error: #b42318;
+	--error-bg: #fef4f3;
+	--error-rule: #f4cdc8;
+
+	--ui-bg: #f1f4f8;
+
+	--sl-color-white: var(--ink);
+	--sl-color-gray-1: #243042;
+	--sl-color-gray-2: #2f3b4d;
+	--sl-color-gray-3: var(--ink-soft);
+	--sl-color-gray-4: #7a8597;
+	--sl-color-gray-5: var(--rule);
+	--sl-color-gray-6: #eef1f6;
+	--sl-color-gray-7: var(--paper);
+	--sl-color-black: var(--panel);
+
+	--sl-color-accent-low: var(--brand-tint);
+	--sl-color-accent: var(--brand);
+	--sl-color-accent-high: #143f93;
+	--sl-color-text: var(--ink);
+	--sl-color-text-accent: var(--link);
+	--sl-color-text-invert: var(--brand-ink);
+	--sl-color-bg: var(--panel);
+	--sl-color-bg-nav: var(--panel);
+	--sl-color-bg-sidebar: var(--paper);
+	--sl-color-bg-inline-code: var(--ui-bg);
+	--sl-color-hairline-light: var(--rule);
+	--sl-color-hairline: var(--rule);
+}
+
+@media (min-width: 72em) {
+	:root {
+		--sl-text-body: 1.0625rem;
+	}
+}
+
+/* Tipografi */
+body {
+	font-family: var(--__sl-font);
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+.sl-markdown-content :is(h1, h2, h3, h4, h5) {
+	color: var(--ink);
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content h2 {
+	font-weight: 750;
+	margin-top: 2.25rem;
+}
+.sl-markdown-content :is(h3, h4, h5) {
+	font-weight: 700;
+}
+.sl-markdown-content :is(p, li, dd, blockquote) {
+	max-width: 68ch;
+}
+.sl-markdown-content strong {
+	font-weight: 700;
+}
+.sl-markdown-content code:not(pre code) {
+	font-family: var(--__sl-font-mono);
+	font-size: 0.92em;
+	padding: 0.1em 0.35em;
+	border-radius: var(--radius-sm);
+}
+
+/* Tautan selalu bergaris bawah supaya tidak hanya bergantung pada warna */
+.sl-markdown-content a:not(.pakat-plain) {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+.sl-markdown-content a:not(.pakat-plain):hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Fokus papan ketik yang terlihat */
+:focus-visible {
+	outline: 3px solid var(--link);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Tabel: bergulir di dalam kotaknya sendiri, bukan halaman */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+	max-width: 100%;
+	border-collapse: collapse;
+}
+.sl-markdown-content th {
+	background: var(--panel-2);
+	font-weight: 700;
+	text-align: start;
+}
+.sl-markdown-content :is(th, td) {
+	border-bottom: 1px solid var(--rule);
+	vertical-align: top;
+}
+
+/* Langkah: bulatan nomor memakai biru utama */
+.sl-steps {
+	--bullet-size: 1.75rem;
+}
+.sl-steps > li::before {
+	background: var(--brand-tint) !important;
+	color: var(--ink) !important;
+	font-weight: 700;
+	box-shadow: inset 0 0 0 1px var(--rule-strong) !important;
+}
+
+/* Catatan Starlight lebih lembut */
+.starlight-aside {
+	border-radius: var(--radius-sm);
+}
+
+/* Sidebar */
+.sidebar-content a[aria-current='page'] {
+	font-weight: 700;
+}
+
+/* Tombol tetap Buka PIKAT di HP: beri ruang di bawah isi */
+@media (max-width: 49.99em) {
+	body {
+		padding-bottom: 4.25rem;
+	}
+}
+
+/* Hormati preferensi gerak */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Halaman depan: tanpa hero, rata kiri */
+[data-has-hero] .hero {
+	display: none;
+}
+
+/* Halaman depan: daftar Paling sering dicari */
+.sl-markdown-content:has(.pilih-peran) > h2 {
+	font-size: var(--sl-text-h3);
+}
+.sl-markdown-content:has(.pilih-peran) > ul {
+	list-style: none;
+	padding: 0;
+	border: 1px solid var(--rule);
+	border-radius: var(--radius);
+	background: var(--panel);
+	overflow: hidden;
+}
+.sl-markdown-content:has(.pilih-peran) > ul > li {
+	margin: 0;
+	max-width: none;
+	border-top: 1px solid var(--rule);
+}
+.sl-markdown-content:has(.pilih-peran) > ul > li:first-child {
+	border-top: 0;
+}
+.sl-markdown-content:has(.pilih-peran) > ul > li > a {
+	display: block;
+	padding: 0.7rem 1rem;
+	font-weight: 600;
+}
+.sl-markdown-content:has(.pilih-peran) > ul > li > a:hover {
+	background: var(--brand-tint);
+}
+
+/* Kepala situs */
+.site-title {
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: var(--ink);
+	gap: 0.6rem;
+}

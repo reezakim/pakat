@@ -1,0 +1,31 @@
+---
+title: Panduan Kaprog
+description: Membaca Ringkasan, menindaklanjuti kerusakan, dan melihat profil siswa.
+peran: kaprog
+fakta: ["2.3.1"]
+---
+
+import Ui from '../../../components/Ui.astro';
+
+Kaprog memakai dua menu utama: <Ui>Ringkasan</Ui> untuk melihat keadaan aset, dan <Ui>Tindak lanjut</Ui> untuk menangani barang yang kembali rusak. Setelah masuk, Kaprog langsung sampai di Ringkasan.
+
+## Artikel Kaprog
+
+- [Membaca Ringkasan](/kaprog/ringkasan/)
+- [Menindaklanjuti kerusakan](/kaprog/tindak-lanjut/)
+- [Melihat profil siswa](/kaprog/profil-siswa/)
+
+## Menu Kaprog
+
+| Menu | Untuk apa |
+|---|---|
+| <Ui>Ringkasan</Ui> | Angka ringkas dan grafik keadaan aset. |
+| <Ui>Tindak lanjut</Ui> | Menangani laporan kerusakan yang diteruskan Toolman. |
+| <Ui>Aset</Ui> | Melihat unit aset. Hanya baca. |
+| <Ui>Stok</Ui> | Melihat stok barang habis pakai. Hanya baca. |
+| <Ui>Pengguna</Ui> | Melihat akun siswa dan profilnya. Hanya baca. |
+| <Ui>Profil saya</Ui> | Data akun sendiri dan ganti kata sandi. |
+
+Kaprog tidak melihat Meja Toolman, Pengajuan, Katalog, Kategori, Tipe, Lokasi, dan Pabrikan. Membuka alamatnya langsung menghasilkan halaman 403.
+
+Kaprog tidak bisa mencabut sanksi. Itu dilakukan Toolman atau Admin.

@@ -1,0 +1,78 @@
+---
+title: Menindaklanjuti kerusakan
+description: Mengirim pesan ke siswa atau menutup kasus kerusakan tanpa perbaikan.
+peran: kaprog
+fakta: ["2.3.3", "3.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+
+Buka kasus di <Ui>Tindak lanjut</Ui>, lalu pilih <Ui>Kirim pesan</Ui> untuk menghubungi siswa, atau <Ui>Tutup tanpa perbaikan</Ui> bila barang tidak akan diperbaiki.
+
+Menu ini hanya berisi kasus yang sudah diteruskan Toolman.
+
+<Shot id="36" />
+
+## Kirim pesan atau tutup tanpa perbaikan
+
+| | Kirim pesan | Tutup tanpa perbaikan |
+|---|---|---|
+| Untuk apa | Menyampaikan sesuatu ke siswa tentang barang yang rusak. | Menyatakan barang tidak akan diperbaiki. |
+| Siswa | Membaca pesan di menu Pesan dan tidak bisa membalas. | Melihat bahwa laporan kerusakan sudah ditutup. |
+| Aset | Tidak berubah. | Menjadi tidak dapat dipakai. |
+| Status kasus | <Ui>Siswa sudah dikirimi pesan</Ui> | <Ui>Ditutup tanpa perbaikan</Ui> |
+| Bisa diulang | Ya, pesan bisa dikirim lagi. | Tidak, kasus ditutup. Riwayatnya tetap tersimpan. |
+
+Kedua tombol hanya tampil untuk kasus berstatus <Ui>Menunggu Kaprog</Ui> atau <Ui>Siswa sudah dikirimi pesan</Ui>.
+
+## Membuka kasus
+
+<Steps>
+
+1. Buka <Ui>Tindak lanjut</Ui>. Kolomnya: <Ui>Siswa</Ui>, <Ui>Barang</Ui>, <Ui>Catatan Toolman</Ui>, <Ui>Diteruskan</Ui>, dan <Ui>Status</Ui>.
+
+2. Tekan <Ui>Lihat</Ui> pada kasus.
+
+3. Baca halaman <Ui>Tindak lanjut kerusakan</Ui>: siswa, transaksi, kondisi saat diserahkan dan saat kembali, catatan Toolman, dan riwayat pesan.
+
+</Steps>
+
+<Shot id="37" />
+
+## Mengirim pesan
+
+<Steps>
+
+1. Tekan <Ui>Kirim pesan</Ui>.
+
+2. Isi <Ui>Pesan</Ui>, paling banyak 2000 karakter.
+
+3. Tekan <Ui>Kirim</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Pesan terkirim</Ui>. Di bagian <Ui>Pesan ke siswa</Ui> terlihat apakah pesan sudah dibaca.
+
+## Menutup tanpa perbaikan
+
+<Steps>
+
+1. Tekan <Ui>Tutup tanpa perbaikan</Ui>.
+
+2. Isi <Ui>Alasan penutupan</Ui>.
+
+3. Tekan <Ui>Tutup kasus</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Kasus ditutup</Ui>. Aset menjadi <Ui>Tidak dapat dipakai</Ui>.
+
+## Bila barang diperbaiki
+
+Status <Ui>Sudah diperbaiki</Ui> tidak diatur dari menu ini. Status itu terpasang otomatis saat Toolman atau Admin mengubah kondisi aset kembali menjadi Baik atau Kurang baik.
+
+## Kalau tidak berhasil
+
+Bila muncul pesan Kasus ini tidak sedang ditangani Kaprog, kasusnya sudah ditutup atau sudah diperbaiki. Muat ulang halaman. Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

@@ -1,0 +1,66 @@
+---
+title: Katalog, aset, kategori, tipe, lokasi
+description: Menambah dan mengubah data barang. Data master dinonaktifkan, bukan dihapus satu per satu.
+peran: admin
+fakta: ["2.4.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Data barang dikelola di menu grup Data. Toolman dan Admin sama-sama bisa menambah dan mengubahnya. Yang khusus Admin hanya hapus massal dan gabungkan pabrikan.
+
+Data master tidak punya tombol hapus satuan. Untuk menyembunyikan data, matikan sakelar <Ui>Aktif</Ui>.
+
+## Katalog
+
+Katalog berisi jenis barang, misalnya Router Mikrotik 951 hAP. Unit fisiknya dicatat di Aset.
+
+<Steps>
+
+1. Tekan <Ui>Tambah barang</Ui>.
+
+2. Isi <Ui>Nama barang</Ui>, <Ui>Kategori</Ui>, <Ui>Tipe</Ui>, <Ui>Pabrikan</Ui>, <Ui>Model</Ui>, dan <Ui>Spesifikasi</Ui>.
+
+3. Bila barang tidak boleh dipinjam setelah jam tertentu, isi <Ui>Batas jam pinjam (WIB)</Ui>. Siswa tetap bisa mengajukan, Toolman yang memutuskan.
+
+4. Untuk bahan habis pakai, isi <Ui>Maksimal per permintaan</Ui> dan <Ui>Ambang stok menipis</Ui> bila perlu.
+
+5. Nyalakan <Ui>Boleh dipinjam siswa</Ui> atau <Ui>Boleh diminta siswa</Ui>, dan <Ui>Aktif</Ui>.
+
+</Steps>
+
+Tekan <Ui>Foto</Ui> pada baris barang untuk mengunggah foto model. Paling banyak 5 foto sekaligus. Pilih <Ui>Jadikan sampul</Ui> untuk foto utama.
+
+<Shot id="46" />
+
+## Aset
+
+Aset adalah unit fisik dengan nomor inventaris. Tab di atas tabel memisahkan aset per lokasi.
+
+- Tekan <Ui>Tambah aset</Ui>, lalu isi <Ui>Nomor inventaris</Ui>, <Ui>Barang</Ui>, <Ui>Lokasi</Ui>, <Ui>Kondisi fisik</Ui>, dan <Ui>Status</Ui>.
+- Jangan isi <Ui>Nomor seri</Ui> dengan nomor inventaris. Kosongkan bila tidak diketahui.
+- Kolom <Ui>Bisa dipinjam</Ui> menunjukkan Ya, atau alasan unit tidak bisa dipinjam.
+- Kolom <Ui>Penanda</Ui> menunjukkan <Ui>Perlu verifikasi</Ui> atau <Ui>Penempatan tetap</Ui>.
+- Aset yang terikat peminjaman hanya bisa diubah lewat Meja Toolman.
+
+Aksi massal <Ui>Pasang foto model</Ui> memasang satu foto model ke banyak aset dari satu barang. <Ui>Lepas foto aset</Ui> mengembalikannya ke foto model.
+
+<Shot id="47" />
+
+## Kategori, Tipe, Lokasi, Pabrikan
+
+| Menu | Tombol | Yang perlu diketahui |
+|---|---|---|
+| <Ui>Kategori</Ui> | <Ui>Tambah kategori</Ui> | <Ui>Kode nomor inventaris</Ui> dipakai di nomor seperti PIKAT-CMP-001. |
+| <Ui>Tipe</Ui> | <Ui>Tambah tipe</Ui> | Nama tipe tanpa merek dan model. Unit baru <Ui>Tipe teknis</Ui> tanpa pabrikan dan model masuk antrean Perlu verifikasi. |
+| <Ui>Lokasi</Ui> | <Ui>Tambah lokasi</Ui> | Lokasi bisa punya induk. |
+| <Ui>Pabrikan</Ui> | <Ui>Tambah pabrikan</Ui> | Pabrikan boleh kosong bila tidak diketahui. |
+
+Pabrikan ganda bisa digabung. Baca [Hapus massal dan gabungkan pabrikan](/admin/hapus-massal/).
+
+## Kalau tidak berhasil
+
+Arti pesan merah ada di [Cari pesan galat](/rujukan/pesan/), bagian Verifikasi dan aset.

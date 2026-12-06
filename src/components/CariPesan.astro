@@ -1,0 +1,224 @@
+---
+import { daftarPesan, type Pesan } from '../data/pesan';
+
+const peranList = [
+	{ id: 'siswa', judul: 'Pesan yang dilihat Siswa' },
+	{ id: 'toolman', judul: 'Pesan yang dilihat Toolman dan Admin' },
+] as const;
+
+function kelompokkan(peran: Pesan['peran']) {
+	const map = new Map<string, Pesan[]>();
+	for (const p of daftarPesan.filter((x) => x.peran === peran)) {
+		if (!map.has(p.kelompok)) map.set(p.kelompok, []);
+		map.get(p.kelompok)!.push(p);
+	}
+	return [...map.entries()];
+}
+
+/** Pecah teks menjadi bagian biasa dan isian <...>. */
+function pecah(teks: string) {
+	return teks.split(/(<[^>]+>)/).filter(Boolean).map((t) => ({ isian: /^<[^>]+>$/.test(t), t }));
+}
+---
+
+<div class="cari-pesan">
+	<div class="kotak" data-kotak hidden>
+		<label for="saring-pesan">Ketik sebagian pesan yang kamu lihat</label>
+		<input
+			id="saring-pesan"
+			type="search"
+			autocomplete="off"
+			spellcheck="false"
+			placeholder="Contoh: Keranjang penuh"
+		/>
+		<p class="jumlah" aria-live="polite" data-jumlah></p>
+	</div>
+
+	{
+		peranList.map(({ id, judul }) => (
+			<section class="bagian" data-bagian>
+				<h2 class="judul-bagian">{judul}</h2>
+				{kelompokkan(id).map(([kelompok, items]) => (
+					<div class="kelompok" data-kelompok>
+						<h3>{kelompok}</h3>
+						<ul>
+							{items.map((p) => (
+								<li
+									data-pesan
+									data-cari={[p.judul, p.pesan, p.akhiran, p.kelompok].filter(Boolean).join(' ')}
+									data-pola={p.pesan}
+								>
+									<p class="kutipan">
+										{p.judul && <strong class="judul">{p.judul}</strong>}
+										<span>
+											{pecah(p.pesan + (p.akhiran ?? '')).map((b) =>
+												b.isian ? <var>{b.t}</var> : b.t,
+											)}
+										</span>
+									</p>
+									<p>
+										<strong>Penyebab:</strong> {p.penyebab}
+									</p>
+									<p>
+										<strong>Yang dilakukan:</strong> {p.langkah}
+									</p>
+									{p.tautan && (
+										<p class="tautan">
+											Selengkapnya: <a href={p.tautan.href}>{p.tautan.teks}</a>
+										</p>
+									)}
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</section>
+		))
+	}
+	<p class="kosong" data-kosong hidden>
+		Tidak ada pesan yang cocok. Coba ketik lebih sedikit kata, misalnya dua kata pertama pesannya.
+	</p>
+</div>
+
+<script>
+	function normal(s: string) {
+		return s
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replace(/[“”"'‘’]/g, '')
+			.replace(/\s+/g, ' ')
+			.trim();
+	}
+	function tanpaTitik(s: string) {
+		return s.replace(/[.,:;\s]+$/, '');
+	}
+	function escapeRe(s: string) {
+		return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	}
+
+	const kotak = document.querySelector<HTMLElement>('[data-kotak]');
+	const input = document.querySelector<HTMLInputElement>('#saring-pesan');
+	const jumlah = document.querySelector<HTMLElement>('[data-jumlah]');
+	const kosong = document.querySelector<HTMLElement>('[data-kosong]');
+	const items = [...document.querySelectorAll<HTMLElement>('[data-pesan]')].map((el) => {
+		const pola = normal(el.dataset.pola ?? '');
+		const potongan = pola.split(/<[^>]+>/).map((x) => x.trim()).filter((x) => x.length >= 10);
+		const re = new RegExp(
+			'^' + tanpaTitik(pola).split(/<[^>]+>/).map(escapeRe).join('.+') + '$',
+		);
+		return { el, hay: normal(el.dataset.cari ?? ''), potongan, re };
+	});
+
+	function cocok(it: (typeof items)[number], q: string) {
+		if (!q) return true;
+		const kata = q.split(' ');
+		if (kata.every((k) => it.hay.includes(k))) return true;
+		if (it.re.test(tanpaTitik(q))) return true;
+		return it.potongan.some((p) => q.includes(p));
+	}
+
+	function saring() {
+		if (!input) return;
+		const q = normal(input.value);
+		let n = 0;
+		for (const it of items) {
+			const ya = cocok(it, q);
+			it.el.hidden = !ya;
+			if (ya) n++;
+		}
+		document.querySelectorAll<HTMLElement>('[data-kelompok]').forEach((k) => {
+			k.hidden = !k.querySelector('[data-pesan]:not([hidden])');
+		});
+		document.querySelectorAll<HTMLElement>('[data-bagian]').forEach((b) => {
+			b.hidden = !b.querySelector('[data-pesan]:not([hidden])');
+		});
+		if (kosong) kosong.hidden = n > 0;
+		if (jumlah) jumlah.textContent = q ? `${n} pesan cocok.` : `${items.length} pesan.`;
+
+		const url = new URL(location.href);
+		if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+		else url.searchParams.delete('q');
+		history.replaceState(null, '', url);
+	}
+
+	if (kotak && input) {
+		kotak.hidden = false;
+		const q = new URLSearchParams(location.search).get('q');
+		if (q) input.value = q;
+		input.addEventListener('input', saring);
+		saring();
+	}
+</script>
+
+<style>
+	.kotak {
+		position: sticky;
+		top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0rem));
+		z-index: 2;
+		padding-block: 0.75rem;
+		background: var(--sl-color-bg);
+		border-bottom: 1px solid var(--rule);
+	}
+	.kotak label {
+		display: block;
+		font-weight: 700;
+		margin-bottom: 0.35rem;
+	}
+	.kotak input {
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 2px solid var(--sl-color-gray-4);
+		border-radius: var(--radius-sm);
+		background: var(--panel);
+		color: var(--ink);
+		font: inherit;
+	}
+	.kotak input:focus-visible {
+		border-color: var(--link);
+	}
+	.jumlah {
+		margin: 0.35rem 0 0;
+		font-size: var(--sl-text-sm);
+		color: var(--ink-soft);
+	}
+	.judul-bagian {
+		margin-top: 2rem;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+	li[data-pesan] {
+		margin-block: 0.9rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--error-rule);
+		border-inline-start: 4px solid var(--error);
+		background: var(--panel);
+		border-radius: var(--radius-sm) var(--radius) var(--radius) var(--radius-sm);
+	}
+	li[data-pesan] p {
+		margin: 0.25rem 0 0;
+	}
+	.kutipan {
+		margin: -0.75rem -1rem 0.5rem !important;
+		padding: 0.6rem 1rem;
+		background: var(--error-bg);
+		border-bottom: 1px solid var(--error-rule);
+		font-weight: 650;
+		color: var(--ink);
+	}
+	.judul {
+		display: block;
+		color: var(--error);
+	}
+	var {
+		font-style: italic;
+		font-weight: 400;
+		color: var(--ink-soft);
+	}
+	[hidden] {
+		display: none !important;
+	}
+</style>

@@ -1,0 +1,99 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { shots } from '../data/shots';
+
+interface Props {
+	id: string;
+}
+const { id } = Astro.props;
+const shot = shots[id];
+if (!shot) throw new Error(`Shot ${id} tidak ada di daftar tangkapan layar.`);
+
+const berkas = path.join(process.cwd(), 'public', 'shots', `${id}.png`);
+const ada = fs.existsSync(berkas);
+// Ukuran dari kepala PNG (lebar di bait 16, tinggi di bait 20). Gambar diambil dengan skala 2.
+const kepala = ada ? fs.readFileSync(berkas).subarray(16, 24) : null;
+const lebar = kepala ? kepala.readUInt32BE(0) / 2 : 0;
+const tinggi = kepala ? kepala.readUInt32BE(4) / 2 : 0;
+const alt = `Tangkapan layar ${shot.layar}. ${shot.sorot}`;
+---
+
+{
+	ada ? (
+		<figure class="shot">
+			<img src={`/shots/${id}.png`} alt={alt} width={lebar} height={tinggi} loading="lazy" decoding="async" />
+			<figcaption>Layar {id}: {shot.layar}</figcaption>
+		</figure>
+	) : (
+		<figure class="shot shot-kosong" aria-label={`Tempat tangkapan layar ${id}: ${shot.layar}`}>
+			<span class="nomor">Layar {id}</span>
+			<span class="nama">{shot.layar}</span>
+			<span class="ket">Tangkapan layar menyusul.</span>
+		</figure>
+	)
+}
+
+<style>
+	.shot {
+		margin-block: 1.25rem;
+	}
+	/* Tangkapan layar HP: selebar layar HP, berdampingan bila ada dua berurutan. */
+	.shot:not(.shot-kosong) {
+		display: inline-block;
+		vertical-align: top;
+		width: min(100%, 17.5rem);
+		margin: 1.25rem 1rem 0 0 !important;
+	}
+	@media (max-width: 50em) {
+		.shot:not(.shot-kosong) {
+			margin-inline-end: 0 !important;
+		}
+	}
+	.shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--rule-strong);
+		border-radius: var(--radius);
+	}
+	figcaption {
+		margin: 0.4rem 0 0 !important;
+		color: var(--ink-soft);
+		font-size: var(--sl-text-sm);
+	}
+	.shot-kosong {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 0.75rem;
+		align-items: center;
+		padding: 0.75rem 1rem;
+		border: 2px dashed var(--rule-strong);
+		border-radius: var(--radius);
+		background: var(--panel-2);
+		color: var(--ink-soft);
+		font-size: var(--sl-text-sm);
+	}
+	.nomor {
+		grid-row: span 3;
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius-sm);
+		background: var(--ui-bg);
+		border: 1px solid var(--rule-strong);
+		font-weight: 750;
+		color: var(--ink);
+		font-size: 0.8rem;
+		text-align: center;
+		line-height: 1.1;
+	}
+	.nama {
+		color: var(--ink);
+		font-weight: 700;
+	}
+	.shot-kosong > span {
+		margin: 0 !important;
+	}
+</style>

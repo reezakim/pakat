@@ -1,0 +1,74 @@
+---
+title: Mengajukan tambah waktu
+description: Cara meminta waktu kembali yang lebih lama untuk barang yang sedang kamu pinjam.
+peran: siswa
+fakta: ["2.1.6", "4.4"]
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Ajukan tambah waktu</Ui> di <Ui>Pinjaman saya</Ui>, isi waktu kembali baru dan alasannya, lalu tunggu keputusan Toolman. Ajukan sebelum waktu kembali lewat.
+
+## Sebelum mulai
+
+Tombol <Ui>Ajukan tambah waktu</Ui> hanya muncul bila semua ini benar:
+
+- status transaksinya <Ui>Sedang dipinjam</Ui>;
+- waktu kembali belum lewat;
+- tidak ada permintaan tambah waktu yang masih menunggu;
+- permintaan tambah waktu terakhir untuk transaksi itu tidak ditolak.
+
+## Langkah
+
+<Steps>
+
+1. Buka <Ui>Pinjaman saya</Ui>.
+
+2. Pada transaksi yang ingin diperpanjang, tekan <Ui>Ajukan tambah waktu</Ui>.
+
+3. Kolom <Ui>Waktu kembali baru</Ui> sudah berisi waktu kembali sekarang. Tekan <Ui>+30 menit</Ui> atau <Ui>+1 jam</Ui> sampai waktunya sesuai.
+
+4. Isi <Ui>Alasan</Ui>, misalnya: konfigurasi router belum selesai.
+
+5. Tekan <Ui>Ajukan</Ui>.
+
+</Steps>
+
+<Shot id="13" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Permintaan terkirim</Ui>. Toolman yang memutuskan.
+
+Selama belum disetujui, waktu kembali lama tetap berlaku. Jadi bila Toolman belum memutuskan, tetap kembalikan barang tepat waktu.
+
+Keputusannya tampil di baris <Ui>Tambah waktu</Ui> pada transaksi itu:
+
+- menunggu keputusan Toolman;
+- disetujui, dengan waktu kembali barunya;
+- ditolak, dengan alasannya.
+
+Setelah satu permintaan ditolak, transaksi itu tidak bisa mengajukan tambah waktu lagi. Setelah disetujui, kamu boleh mengajukan lagi selama syaratnya terpenuhi.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Sudah terlambat, jadi tambah waktu tidak bisa diajukan lagi." penyebab="Waktu kembali sudah lewat.">
+Kembalikan barangnya ke Toolman secepatnya. Baca [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/).
+</Galat>
+
+<Galat pesan="Masih ada permintaan tambah waktu yang menunggu keputusan." penyebab="Permintaan sebelumnya belum diputuskan Toolman.">
+Tunggu keputusan Toolman.
+</Galat>
+
+<Galat pesan="Permintaan tambah waktu sebelumnya ditolak, jadi waktu kembali tetap." penyebab="Toolman pernah menolak tambah waktu untuk transaksi ini.">
+Kembalikan barang sesuai waktu kembali yang berlaku.
+</Galat>
+
+<Galat pesan="Waktu kembali baru harus setelah waktu kembali sekarang, Sen, 7 Des 2026 13.00 WIB." penyebab="Waktu yang kamu isi tidak lebih lambat dari waktu kembali sekarang.">
+Tekan <Ui>+30 menit</Ui> atau <Ui>+1 jam</Ui>.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

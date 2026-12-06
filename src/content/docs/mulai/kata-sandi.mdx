@@ -1,0 +1,83 @@
+---
+title: Kata sandi dan ganti kata sandi pertama
+description: Akun baru wajib mengganti kata sandi dari petugas sebelum bisa membuka menu lain.
+peran: semua
+fakta: ["1.5", "1.6", "2.1.8"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Saat pertama masuk, kamu wajib mengganti kata sandi dari petugas. Menu lain baru terbuka setelah kata sandi diganti.
+
+## Yang kamu lihat saat pertama masuk
+
+Halaman <Ui>Profil saya</Ui> terbuka dan jendela <Ui>Ganti kata sandi</Ui> langsung muncul. Di atasnya ada spanduk <Ui>Ganti kata sandi dulu</Ui>.
+
+Selama kata sandi belum diganti, hanya <Ui>Profil saya</Ui> dan <Ui>Keluar</Ui> yang bisa dibuka.
+
+<Shot id="04" />
+
+## Langkah
+
+<Steps>
+
+1. Di kolom <Ui>Kata sandi lama</Ui>, ketik kata sandi yang tadi kamu pakai untuk masuk.
+
+2. Di kolom <Ui>Kata sandi baru</Ui>, ketik kata sandi baru. Panjangnya 10 sampai 72 karakter.
+
+3. Di kolom <Ui>Ulangi kata sandi baru</Ui>, ketik lagi kata sandi baru yang sama.
+
+4. Tekan <Ui>Ganti kata sandi</Ui>.
+
+</Steps>
+
+Bila berhasil, muncul notifikasi <Ui>Kata sandi diganti</Ui>. Semua menu terbuka.
+
+<Aside type="tip">
+Kata sandi awal yang dibuat otomatis berisi 10 karakter acak. Kata sandi itu tidak memakai angka 0 dan 1, juga huruf O, I, dan l kecil. Jadi tanda bulat yang kamu lihat adalah huruf o kecil, bukan angka 0.
+</Aside>
+
+## Aturan kata sandi baru
+
+- Panjang 10 sampai 72 karakter.
+- Harus berbeda dari kata sandi lama.
+- Mengganti sendiri selalu memerlukan kata sandi lama.
+
+## Kapan wajib mengganti kata sandi
+
+Kamu wajib mengganti kata sandi saat masuk bila:
+
+- akunmu baru dibuat petugas;
+- kata sandimu baru diisi ulang oleh petugas;
+- akunmu baru dipulihkan dari arsip.
+
+## Mengganti kata sandi kapan saja
+
+Buka <Ui>Profil saya</Ui>, lalu tekan <Ui>Ganti kata sandi</Ui>. Langkahnya sama seperti di atas.
+
+## Setelah itu
+
+Perangkat lain yang masih masuk dengan akunmu otomatis keluar. Perangkat yang kamu pakai untuk mengganti tetap masuk.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Kata sandi lama salah." penyebab="Isi kolom Kata sandi lama tidak cocok.">
+Ketik kata sandi yang tadi kamu pakai untuk masuk, persis seperti di kartu login.
+</Galat>
+
+<Galat pesan="Kata sandi baru tidak sama." penyebab="Isi kolom Ulangi kata sandi baru berbeda dengan kolom Kata sandi baru.">
+Ketik ulang kata sandi baru yang sama di kedua kolom.
+</Galat>
+
+<Galat pesan="Kata sandi baru minimal 10 dan maksimal 72 karakter." penyebab="Kata sandi baru terlalu pendek atau terlalu panjang.">
+Buat kata sandi dengan panjang 10 sampai 72 karakter.
+</Galat>
+
+<Galat pesan="Kata sandi baru harus berbeda dari kata sandi lama." penyebab="Kata sandi baru sama dengan kata sandi lama.">
+Pilih kata sandi baru yang lain.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

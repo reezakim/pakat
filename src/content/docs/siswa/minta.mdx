@@ -1,0 +1,67 @@
+---
+title: Meminta bahan habis pakai
+description: Cara meminta bahan seperti Connector RJ45 lewat tab Minta. Bahan ini tidak dikembalikan.
+peran: siswa
+fakta: ["2.1.4", "4.6"]
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Kamu memilih bahan di tab Minta, mengisi jumlahnya, lalu mengirim permintaan. Toolman menentukan jumlah yang diberikan, dan bahan ini tidak perlu dikembalikan.
+
+## Langkah
+
+<Steps>
+
+1. Buka <Ui>Katalog</Ui>, tab <Ui>Minta</Ui>.
+
+2. Tekan <Ui>Minta</Ui> pada kartu barang, misalnya Connector RJ45. Kartunya berubah menjadi <Ui>Akan diminta</Ui>.
+
+3. Tekan <Ui>Ajukan permintaan</Ui>.
+
+4. Isi jumlah yang kamu butuhkan di kolom yang berlabel nama barang. Di bawahnya tertulis stok yang tersedia.
+
+5. Isi <Ui>Tujuan</Ui>, misalnya: praktik membuat kabel LAN.
+
+6. Tekan <Ui>Ajukan</Ui>.
+
+</Steps>
+
+<Shot id="10" />
+
+<Shot id="11" />
+
+Tidak jadi meminta? Tekan <Ui>Batal minta</Ui> pada kartunya sebelum mengajukan.
+
+## Batas jumlah
+
+- Paling banyak 20 jenis barang sekali ajukan.
+- Jumlah per barang paling sedikit 1.
+- Jumlah paling banyak sama dengan stok tersedia, atau batas per permintaan bila lebih kecil.
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Permintaan terkirim</Ui>, lalu halaman pindah ke <Ui>Pinjaman saya</Ui>. Nomor transaksinya diawali PMT.
+
+Toolman memutuskan berapa yang diberikan. Jumlahnya bisa sama dengan yang kamu minta, lebih sedikit, atau 0. Barang yang diberi 0 berstatus <Ui>Ditolak</Ui>, walau barang lain di permintaan yang sama disetujui.
+
+Saat statusnya <Ui>Disetujui, siap diambil</Ui>, ambil bahannya ke Toolman. Setelah diserahkan, statusnya <Ui>Selesai</Ui>. Tidak ada waktu kembali dan tidak ada pengembalian.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Connector RJ45 habis." penyebab="Stok barang itu sudah habis saat permintaan dikirim.">
+Tekan <Ui>Batal minta</Ui> pada barang itu, lalu ajukan barang yang lain.
+</Galat>
+
+<Galat pesan="Connector RJ45 maksimal 20 per permintaan." penyebab="Barang itu punya batas jumlah per permintaan.">
+Kurangi jumlahnya sampai sama dengan atau di bawah batas.
+</Galat>
+
+<Galat pesan="Tulis untuk apa barang ini diminta." penyebab="Kolom Tujuan masih kosong.">
+Isi <Ui>Tujuan</Ui>, lalu tekan <Ui>Ajukan</Ui> lagi.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

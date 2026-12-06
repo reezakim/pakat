@@ -1,0 +1,69 @@
+---
+title: Memantau pinjaman dan arti statusnya
+description: Arti setiap status di Pinjaman saya dan apa yang perlu kamu lakukan di tiap status.
+peran: siswa
+fakta: ["2.1.5", "3.2"]
+---
+
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+
+Buka <Ui>Pinjaman saya</Ui> untuk melihat semua pengajuanmu. Lencana status di setiap transaksi menunjukkan sampai mana prosesnya dan apa yang perlu kamu lakukan.
+
+Transaksi terbaru ada di atas, 10 per halaman.
+
+<Shot id="12" />
+
+## Arti status
+
+| Status | Artinya | Yang kamu lakukan |
+|---|---|---|
+| <Ui>Menunggu persetujuan</Ui> | Pengajuan terkirim, belum diputuskan Toolman. | Tunggu. |
+| <Ui>Disetujui, siap diambil</Ui> | Toolman sudah menyetujui. Barang belum diserahkan. | Datang ke Toolman untuk mengambil barang. |
+| <Ui>Ditolak</Ui> | Toolman menolak pengajuanmu. Alasannya tertulis di <Ui>Alasan ditolak</Ui>. | Baca alasannya. Ajukan lagi bila perlu. |
+| <Ui>Sedang dipinjam</Ui> | Barang sudah kamu terima. | Kembalikan sebelum waktu kembali. |
+| <Ui>Diterima, belum diperiksa</Ui> | Toolman sudah menerima semua barang, tetapi belum selesai memeriksa. | Tunggu. Terlambat atau tidak dinilai dari waktu Toolman menerima barang, bukan waktu pemeriksaan. |
+| <Ui>Perlu tindak lanjut</Ui> | Ada barang yang kembali dalam keadaan rusak. | Pantau bagian <Ui>Kerusakan</Ui> dan menu <Ui>Pesan</Ui>. |
+| <Ui>Selesai</Ui> | Pinjam: semua barang sudah diperiksa layak atau kasusnya selesai. Minta: barang sudah diserahkan. | Tidak ada. |
+
+Status setiap unit memakai label yang sama.
+
+## Isi setiap transaksi
+
+- **Judul**: nama barang. Untuk Minta, jumlah dan nama barang.
+- **Nomor transaksi**: diawali PJM untuk Pinjam, PMT untuk Minta.
+- **Lini masa**. Pinjam: <Ui>Diajukan</Ui>, <Ui>Disetujui</Ui>, <Ui>Dipinjam</Ui>, <Ui>Dikembalikan</Ui>, <Ui>Selesai</Ui>. Minta: <Ui>Diajukan</Ui>, <Ui>Disetujui</Ui>, <Ui>Diserahkan</Ui>.
+- <Ui>Tujuan</Ui> yang kamu tulis.
+- <Ui>Waktu kembali yang diminta</Ui> sebelum disetujui, lalu <Ui>Waktu kembali</Ui> setelah disetujui Toolman.
+- <Ui>Unit</Ui>: foto, nomor inventaris, dan status setiap unit, setelah Toolman memilih unitnya.
+- <Ui>Tambah waktu</Ui>: status permintaan tambah waktu, bila ada.
+
+## Bila terlambat
+
+Bila waktu kembali sudah lewat dan barang belum diterima Toolman, muncul baris <Ui>Perhatian</Ui> berisi <Ui>Terlambat. Segera kembalikan ke Toolman.</Ui>
+
+Kembalikan barangnya secepatnya. Baca [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/).
+
+<Shot id="14" />
+
+## Bila barang kembali rusak
+
+Bagian <Ui>Kerusakan</Ui> menampilkan sampai mana laporannya. Kalimatnya salah satu dari ini:
+
+- <Ui>Kerusakan sudah dicatat Toolman.</Ui>
+- <Ui>Laporan kerusakan sudah diteruskan ke Kaprog, menunggu tanggapan.</Ui>
+- <Ui>Kaprog sudah menanggapi laporan kerusakan.</Ui>
+- Barang sudah diperbaiki, dengan waktunya.
+- <Ui>Laporan kerusakan sudah ditutup.</Ui>
+
+Bila Kaprog mengirim pesan, isinya juga tampil di sini. Baca [Membaca pesan dari Kaprog](/siswa/pesan/).
+
+<Shot id="16" />
+
+## Bila belum ada transaksi
+
+Tertulis <Ui>Kamu belum pernah meminjam atau meminta</Ui>. Mulai dari [Mencari barang di Katalog](/siswa/cari-barang/).
+
+## Kalau tidak berhasil
+
+Bila ada spanduk sanksi di atas halaman, baca [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/). Arti pesan merah lain ada di [Cari pesan galat](/rujukan/pesan/).

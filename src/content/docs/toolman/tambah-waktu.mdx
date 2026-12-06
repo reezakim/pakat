@@ -1,0 +1,59 @@
+---
+title: Memutuskan tambah waktu
+description: Menyetujui atau menolak permintaan tambah waktu dari siswa.
+peran: toolman
+fakta: ["2.2.8", "4.4", "5.2.5"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Setujui</Ui> atau <Ui>Tolak</Ui> di antrean <Ui>Tambah waktu menunggu</Ui>. Putuskan sebelum menerima kembali barangnya, karena barang tidak bisa diterima selama permintaan masih menunggu.
+
+Kedua jendela menampilkan waktu kembali sekarang, waktu yang diminta, alasan siswa, dan ringkasan transaksi.
+
+<Shot id="27" />
+
+## Menyetujui
+
+<Steps>
+
+1. Tekan <Ui>Setujui</Ui>.
+
+2. Periksa <Ui>Waktu kembali baru</Ui>. Awalnya sama dengan yang diminta siswa. Waktunya harus setelah waktu kembali sekarang dan setelah waktu sekarang.
+
+3. Tekan <Ui>Setujui</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Tambah waktu disetujui</Ui>. Waktu kembali transaksi berubah.
+
+Permintaan yang diajukan tepat waktu tetap boleh disetujui walau waktu kembali lamanya sudah lewat saat diputuskan.
+
+## Menolak
+
+<Steps>
+
+1. Tekan <Ui>Tolak</Ui>.
+
+2. Isi <Ui>Alasan penolakan</Ui>. Siswa akan membaca alasan ini.
+
+3. Tekan <Ui>Tolak</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Tambah waktu ditolak</Ui>. Waktu kembali tidak berubah, dan transaksi itu tidak bisa mengajukan tambah waktu lagi.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Waktu kembali baru harus setelah waktu kembali sekarang, Sen, 7 Des 2026 13.00 WIB." penyebab="Waktu kembali baru tidak lebih lambat dari waktu kembali yang berlaku.">
+Isi waktu setelah waktu kembali sekarang.
+</Galat>
+
+<Galat pesan="Permintaan ini sudah diputuskan: Disetujui." penyebab="Permintaan sudah diputuskan, mungkin oleh petugas lain.">
+Muat ulang Meja Toolman.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

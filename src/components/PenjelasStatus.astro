@@ -1,0 +1,275 @@
+---
+/* Diagram alur status peminjaman (sesuai alur status aplikasi). Simpul bisa diketuk dan difokus. */
+interface Simpul {
+	id: string;
+	label: string;
+	baris: string[];
+	x: number;
+	y: number;
+	w: number;
+	jenis?: 'tolak' | 'rusak' | 'selesai';
+	arti: string;
+	berikutnya: string;
+	siswa: string;
+}
+
+const H = 56;
+const simpul: Simpul[] = [
+	{
+		id: 'menunggu',
+		label: 'Menunggu persetujuan',
+		baris: ['Menunggu', 'persetujuan'],
+		x: 30, y: 10, w: 170,
+		arti: 'Sudah diajukan siswa, belum diputuskan Toolman.',
+		berikutnya: 'Toolman meninjau, lalu menyetujui atau menolak.',
+		siswa: 'Tunggu keputusan Toolman.',
+	},
+	{
+		id: 'ditolak',
+		label: 'Ditolak',
+		baris: ['Ditolak'],
+		x: 240, y: 10, w: 130,
+		jenis: 'tolak',
+		arti: 'Ditolak Toolman dengan alasan.',
+		berikutnya: 'Tidak ada. Transaksi berhenti di sini.',
+		siswa: 'Baca alasan ditolak di Pinjaman saya. Ajukan lagi bila perlu.',
+	},
+	{
+		id: 'disetujui',
+		label: 'Disetujui, siap diambil',
+		baris: ['Disetujui,', 'siap diambil'],
+		x: 30, y: 110, w: 170,
+		arti: 'Disetujui. Pinjam: unit sudah dipilih. Minta: jumlah sudah ditetapkan. Barang belum diserahkan.',
+		berikutnya: 'Siswa datang mengambil, Toolman menyerahkan barang.',
+		siswa: 'Datang ke Toolman untuk mengambil barang.',
+	},
+	{
+		id: 'dipinjam',
+		label: 'Sedang dipinjam',
+		baris: ['Sedang dipinjam'],
+		x: 30, y: 210, w: 170,
+		arti: 'Minimal satu unit sudah diserahkan dan belum diterima kembali. Hanya untuk Pinjam.',
+		berikutnya: 'Siswa mengembalikan barang, Toolman menerima kembali.',
+		siswa: 'Kembalikan sebelum waktu kembali. Butuh lebih lama? Ajukan tambah waktu.',
+	},
+	{
+		id: 'diterima',
+		label: 'Diterima, belum diperiksa',
+		baris: ['Diterima,', 'belum diperiksa'],
+		x: 30, y: 310, w: 170,
+		arti: 'Semua unit sudah diterima Toolman, minimal satu belum diperiksa.',
+		berikutnya: 'Toolman memeriksa setiap unit.',
+		siswa: 'Tunggu. Terlambat atau tidak dinilai dari waktu Toolman menerima barang.',
+	},
+	{
+		id: 'tindaklanjut',
+		label: 'Perlu tindak lanjut',
+		baris: ['Perlu', 'tindak lanjut'],
+		x: 240, y: 410, w: 130,
+		jenis: 'rusak',
+		arti: 'Semua unit sudah diperiksa, minimal satu rusak dan kasusnya belum selesai.',
+		berikutnya: 'Toolman meneruskan ke Kaprog. Kaprog atau Admin mengirim pesan ke siswa atau menutup kasus.',
+		siswa: 'Pantau bagian Kerusakan di Pinjaman saya dan menu Pesan.',
+	},
+	{
+		id: 'selesai',
+		label: 'Selesai',
+		baris: ['Selesai'],
+		x: 30, y: 510, w: 170,
+		jenis: 'selesai',
+		arti: 'Pinjam: semua unit diperiksa layak atau kasusnya selesai. Minta: barang sudah diserahkan.',
+		berikutnya: 'Tidak ada.',
+		siswa: 'Tidak ada yang perlu dilakukan.',
+	},
+];
+---
+
+<div class="penjelas" data-penjelas>
+	<p class="petunjuk" data-perlu-js hidden>Ketuk salah satu status untuk melihat artinya dan siapa yang bertindak berikutnya.</p>
+	<svg viewBox="0 0 380 576" role="group" aria-label="Alur status peminjaman">
+		<defs>
+			<marker id="panah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="kepala"></path>
+			</marker>
+		</defs>
+		<g class="garis" aria-hidden="true">
+			<path d="M200,38 H238" marker-end="url(#panah)"></path>
+			<path d="M115,66 V108" marker-end="url(#panah)"></path>
+			<path d="M115,166 V208" marker-end="url(#panah)"></path>
+			<path d="M115,266 V308" marker-end="url(#panah)"></path>
+			<path d="M115,366 V508" marker-end="url(#panah)"></path>
+			<path d="M200,338 H305 V408" marker-end="url(#panah)"></path>
+			<path d="M305,466 V538 H202" marker-end="url(#panah)"></path>
+			<path d="M30,138 H14 V538 H28" class="putus" marker-end="url(#panah)"></path>
+			<text x="10" y="330" class="ket-garis" transform="rotate(-90 10 330)" text-anchor="middle">Minta: diserahkan</text>
+		</g>
+		{
+			simpul.map((s) => (
+				<g
+					class="simpul"
+					data-simpul={s.id}
+					data-jenis={s.jenis}
+					tabindex="0"
+					role="button"
+					aria-pressed="false"
+					aria-controls="panel-status"
+					aria-label={s.label}
+				>
+					<rect x={s.x} y={s.y} width={s.w} height={H} rx="6"></rect>
+					<text x={s.x + s.w / 2} y={s.y + H / 2} text-anchor="middle" dominant-baseline="central">
+						{s.baris.length === 1 ? (
+							<tspan x={s.x + s.w / 2}>{s.baris[0]}</tspan>
+						) : (
+							s.baris.map((b, i) => (
+								<tspan x={s.x + s.w / 2} dy={i === 0 ? '-0.6em' : '1.2em'}>{b}</tspan>
+							))
+						)}
+					</text>
+				</g>
+			))
+		}
+	</svg>
+
+	<div id="panel-status" class="panel" aria-live="polite" data-perlu-js hidden>
+		<p class="kosong" data-panel-kosong>Belum ada status yang dipilih.</p>
+		{
+			simpul.map((s) => (
+				<div data-panel={s.id} hidden>
+					<p class="nama">{s.label}</p>
+					<dl>
+						<dt>Artinya</dt>
+						<dd>{s.arti}</dd>
+						<dt>Yang bertindak berikutnya</dt>
+						<dd>{s.berikutnya}</dd>
+						<dt>Yang dilakukan siswa</dt>
+						<dd>{s.siswa}</dd>
+					</dl>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-penjelas]').forEach((akar) => {
+		const simpul = [...akar.querySelectorAll<SVGGElement>('[data-simpul]')];
+		const panel = [...akar.querySelectorAll<HTMLElement>('[data-panel]')];
+		const kosong = akar.querySelector<HTMLElement>('[data-panel-kosong]');
+		akar.querySelectorAll<HTMLElement>('[data-perlu-js]').forEach((el) => (el.hidden = false));
+		const pilih = (id: string) => {
+			simpul.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.simpul === id)));
+			panel.forEach((p) => (p.hidden = p.dataset.panel !== id));
+			if (kosong) kosong.hidden = true;
+		};
+		simpul.forEach((s) => {
+			s.addEventListener('click', () => pilih(s.dataset.simpul!));
+			s.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					pilih(s.dataset.simpul!);
+				}
+			});
+		});
+	});
+</script>
+
+<style>
+	.penjelas {
+		margin-block: 1.5rem;
+	}
+	.petunjuk {
+		color: var(--ink-soft);
+	}
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 26rem;
+		height: auto;
+		margin-top: 0.75rem;
+		font-family: inherit;
+	}
+	.garis path {
+		fill: none;
+		stroke: var(--sl-color-gray-4);
+		stroke-width: 2;
+	}
+	.garis .putus {
+		stroke-dasharray: 5 4;
+	}
+	.kepala {
+		fill: var(--sl-color-gray-4);
+	}
+	.ket-garis {
+		fill: var(--ink-soft);
+		font-size: 12px;
+	}
+	.simpul {
+		cursor: pointer;
+		outline: none;
+	}
+	.simpul rect {
+		fill: var(--panel);
+		stroke: var(--sl-color-gray-4);
+		stroke-width: 2;
+		transition: fill 150ms, stroke-width 150ms;
+	}
+	.simpul[data-jenis='tolak'] rect {
+		stroke: var(--error);
+	}
+	.simpul[data-jenis='rusak'] rect {
+		stroke: var(--warn);
+	}
+	.simpul[data-jenis='selesai'] rect {
+		stroke: var(--ok);
+	}
+	.simpul text {
+		fill: var(--ink);
+		font-size: 17px;
+		font-weight: 700;
+		pointer-events: none;
+	}
+	.simpul:hover rect {
+		fill: var(--sl-color-accent-low);
+	}
+	.simpul[aria-pressed='true'] rect {
+		fill: var(--sl-color-accent-low);
+		stroke: var(--link);
+		stroke-width: 4;
+	}
+	.simpul:focus-visible rect {
+		stroke: var(--link);
+		stroke-width: 4;
+		stroke-dasharray: 6 3;
+	}
+	.panel {
+		margin-top: 1rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--rule);
+		border-inline-start: 4px solid var(--link);
+		border-radius: var(--radius-sm) var(--radius) var(--radius) var(--radius-sm);
+		background: var(--panel);
+		min-height: 4rem;
+	}
+	.panel .kosong {
+		color: var(--ink-soft);
+		margin: 0;
+	}
+	.nama {
+		margin: 0;
+		font-weight: 700;
+		font-size: 1.125rem;
+	}
+	dl {
+		margin: 0.5rem 0 0;
+	}
+	dt {
+		font-weight: 700;
+		margin-top: 0.5rem;
+	}
+	dd {
+		margin: 0;
+	}
+	[hidden] {
+		display: none !important;
+	}
+</style>

@@ -1,0 +1,65 @@
+---
+title: Terlambat dan sanksi 24 jam
+description: Kapan kamu dianggap terlambat, kapan sanksi 24 jam mulai dan selesai, dan siapa yang bisa mencabutnya.
+peran: siswa
+fakta: ["4.3", "4.5", "3.3"]
+---
+
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Bila Toolman menerima barangmu setelah waktu kembali yang disetujui, kamu kena sanksi 24 jam. Selama sanksi berjalan, kamu tidak bisa meminjam dan tidak bisa meminta.
+
+Hitungan 24 jam baru dimulai saat kamu menekan <Ui>Pinjam</Ui> atau <Ui>Minta</Ui> di Katalog, atau saat mengirim pengajuan.
+
+## Kapan dianggap terlambat
+
+- Yang dipakai adalah waktu kembali yang disetujui Toolman, bukan yang kamu isi saat mengajukan.
+- Terlambat atau tidak dinilai dari saat Toolman menekan Terima kembali.
+- Waktu pemeriksaan barang tidak berpengaruh. Pemeriksaan yang terlambat tidak membuatmu terlambat.
+
+## Tiga keadaan yang memblokir
+
+**1. Terlambat, barang belum kembali.** Kamu masih memegang barang yang waktu kembalinya sudah lewat. Kamu tidak bisa Pinjam atau Minta sampai barang diterima Toolman. Sanksi 24 jam belum dimulai.
+
+**2. Sanksi menunggu.** Toolman sudah menerima barangmu, tetapi terlambat. Sanksi tercatat, satu sanksi per transaksi, tetapi belum berjalan.
+
+**3. Sanksi berjalan.** Kamu menekan Pinjam atau Minta, atau mengirim pengajuan, saat ada sanksi menunggu. Sejak saat itu 24 jam dihitung.
+
+Bila kamu punya beberapa sanksi menunggu, semuanya dimulai bersama dalam satu jendela 24 jam. Bila sudah ada sanksi berjalan, sanksi baru menunggu sampai jendela itu selesai.
+
+## Contoh
+
+1. Waktu kembali Laptop Acer yang disetujui: Senin 13.00 WIB.
+2. Kamu mengembalikannya, dan Toolman menekan Terima kembali pukul 13.20 WIB. Sanksi menunggu tercatat.
+3. Selasa 07.30 WIB kamu menekan Pinjam di Katalog. Sanksi mulai berjalan.
+4. Kamu bisa meminjam lagi mulai Rabu 07.30 WIB.
+
+## Yang kamu lihat
+
+Spanduk di <Ui>Katalog</Ui> dan <Ui>Pinjaman saya</Ui> menampilkan keadaanmu. Saat sanksi berjalan, spanduk menunjukkan <Ui>Sisa waktu</Ui> dalam jam, menit, dan detik.
+
+<Shot id="15" />
+
+## Mencabut sanksi
+
+Sanksi bisa dicabut lebih awal oleh Toolman atau Admin, dengan alasan yang dicatat. Setelah dicabut, kamu langsung bisa meminjam lagi.
+
+Tidak ada denda.
+
+## Pesan yang mungkin kamu lihat
+
+<Galat judul="Belum bisa meminjam" pesan="Kembalikan Tang Crimping dulu, sudah terlambat." penyebab="Kamu masih memegang barang yang waktu kembalinya sudah lewat.">
+Bawa barangnya ke Toolman sekarang.
+</Galat>
+
+<Galat pesan="Sanksi menunggu karena terlambat mengembalikan Laptop Acer (PJM-20261207-0004). Mulai berlaku 24 jam saat kamu menekan Pinjam atau Minta." penyebab="Toolman menerima barangmu setelah waktu kembali yang disetujui.">
+Ingat bahwa 24 jam dimulai saat kamu menekan Pinjam atau Minta.
+</Galat>
+
+<Galat judul="Belum bisa meminjam" pesan="Kamu tidak bisa meminjam karena pernah terlambat mengembalikan Laptop Acer (PJM-20261207-0004). Tunggu 23:59:58 lagi, sampai Selasa, 8 Des 2026 pukul 07.30 WIB. Hanya Toolman yang bisa mencabutnya." penyebab="Sanksi 24 jam sedang berjalan.">
+Tunggu sampai waktu yang tertulis. Bila menurutmu ada kekeliruan, bicarakan dengan Toolman.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

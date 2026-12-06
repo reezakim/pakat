@@ -1,0 +1,72 @@
+---
+title: Mencari barang di Katalog
+description: Cara memakai pencarian, kategori, dan tipe di Katalog, serta arti isi kartu barang.
+peran: siswa
+fakta: ["2.1.2", "4.7"]
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+
+Buka <Ui>Katalog</Ui>, pilih tab, lalu ketik nama barang di <Ui>Cari barang</Ui>. Kartu barang menunjukkan berapa unit yang masih tersedia.
+
+## Langkah
+
+<Steps>
+
+1. Buka menu <Ui>Katalog</Ui>.
+
+2. Pilih tab <Ui>Pinjam</Ui> untuk barang yang dikembalikan, atau <Ui>Minta</Ui> untuk bahan habis pakai.
+
+3. Ketik kata kunci di <Ui>Cari barang</Ui>, misalnya `mikrotik` atau `crimping`.
+
+4. Bila perlu, pilih <Ui>Kategori</Ui> dan <Ui>Tipe</Ui> untuk mempersempit hasil.
+
+</Steps>
+
+<Shot id="05" />
+
+## Cara kerja pencarian
+
+- Setiap kata yang kamu ketik harus cocok. `router mikrotik` hanya menampilkan barang yang mengandung kedua kata itu.
+- Yang dicari: nama barang, tipe, model, spesifikasi, dan pabrikan.
+- Huruf besar dan kecil tidak dibedakan.
+- Tidak ada penyaring pabrikan atau model tersendiri. Ketik nama pabrikan atau model di <Ui>Cari barang</Ui>.
+- Mengganti tab mengosongkan pilihan kategori dan tipe.
+
+Setiap halaman berisi 12 barang. Di tab Pinjam, barang dikelompokkan per tipe. Barang tanpa tipe masuk kelompok <Ui>Lainnya</Ui>.
+
+## Membaca kartu barang di tab Pinjam
+
+- Lencana **Tersedia** menunjukkan jumlah unit yang bisa dipinjam dari jumlah unit seluruhnya.
+- **Sedang dipinjam** menunjukkan jumlah unit yang sedang dipegang siswa lain.
+- Di bawahnya ada daftar peminjam: nama, kelas, dan sampai kapan unitnya dipinjam.
+- Bila barang punya batas jam, ada kalimat seperti "Dipinjamkan sampai 13.00 WIB". Lewat jam itu kamu masih bisa mengajukan, tetapi Toolman yang memutuskan.
+- Bila tidak ada unit yang tersedia, tertulis <Ui>Semua unit sedang dipakai atau belum layak dipinjam.</Ui>
+
+Bila kamu sedang memegang barang jenis itu, tombolnya berganti menjadi <Ui>Sudah kamu pinjam</Ui> dan tidak bisa ditekan.
+
+## Membaca kartu barang di tab Minta
+
+- Lencana **Tersedia** menunjukkan stok yang masih bisa diminta, dengan satuannya.
+- <Ui>Habis</Ui> berarti stoknya kosong.
+- Bila ada batas, tertulis jumlah maksimal per permintaan.
+
+## Kenapa barang yang saya cari tidak ada
+
+Bila muncul <Ui>Barang tidak ditemukan</Ui>, coba kata lain atau pilih <Ui>Semua kategori</Ui>.
+
+Bila barang tetap tidak muncul di tab Pinjam, kemungkinan:
+
+- barang itu tidak dibuka untuk dipinjam siswa, atau sedang dinonaktifkan;
+- barang itu bahan habis pakai, jadi ada di tab Minta;
+- semua unitnya masih menunggu diperiksa petugas, atau terpasang tetap di ruangan.
+
+Bila barang tetap tidak muncul di tab Minta, kemungkinan barang itu tidak dibuka untuk diminta, sedang dinonaktifkan, atau stoknya belum dicatat.
+
+Tanyakan ke Toolman bila kamu yakin barangnya ada di bengkel.
+
+## Kalau tidak berhasil
+
+Bila kartu ada tetapi tombol <Ui>Pinjam</Ui> tidak muncul, baca [Kenapa saya tidak bisa meminjam?](/siswa/tidak-bisa-meminjam/). Arti pesan merah lain ada di [Cari pesan galat](/rujukan/pesan/).

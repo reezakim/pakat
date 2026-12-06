@@ -1,0 +1,22 @@
+{
+  "name": "pakat",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cek-ui": "node scripts/cek-ui.mjs",
+    "cek": "npm run build && node scripts/cek-ui.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "starlight-links-validator": "^0.27.1"
+  }
+}

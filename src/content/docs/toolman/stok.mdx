@@ -1,0 +1,99 @@
+---
+title: Mengelola stok bahan
+description: Menambah jenis bahan, menambah stok, mengoreksi saldo, dan melihat riwayat stok.
+peran: toolman
+fakta: ["2.2.11", "4.6", "5.2.7"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Bahan habis pakai dikelola di menu <Ui>Stok</Ui>. Saldo hanya berubah lewat <Ui>Tambah stok</Ui>, <Ui>Koreksi</Ui>, dan saat barang diserahkan ke siswa.
+
+Tabelnya menampilkan <Ui>Barang</Ui>, <Ui>Kategori</Ui>, <Ui>Saldo</Ui>, <Ui>Ambang menipis</Ui>, <Ui>Aktif</Ui>, dan <Ui>Lokasi</Ui>. Penyaring <Ui>Stok menipis</Ui> menampilkan bahan yang perlu diisi.
+
+<Shot id="30" />
+
+## Menambah stok
+
+<Steps>
+
+1. Tekan <Ui>Tambah stok</Ui> pada baris bahan. Tombol yang sama ada di antrean <Ui>Stok menipis</Ui> di Meja Toolman.
+
+2. Isi <Ui>Jumlah yang ditambahkan</Ui>, 1 sampai 1.000.000.
+
+3. Bila perlu, isi <Ui>Catatan (opsional)</Ui>.
+
+4. Tekan <Ui>Tambah stok</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Stok ditambah</Ui>.
+
+## Mengoreksi saldo
+
+Pakai Koreksi setelah menghitung stok fisik.
+
+<Steps>
+
+1. Tekan <Ui>Koreksi</Ui> pada baris bahan.
+
+2. Isi <Ui>Jumlah sebenarnya</Ui> dengan hasil hitung fisik, mulai dari 0.
+
+3. Isi <Ui>Catatan</Ui>. Wajib.
+
+4. Tekan <Ui>Simpan koreksi</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Stok dikoreksi</Ui>.
+
+## Menambah jenis bahan baru
+
+<Steps>
+
+1. Tekan <Ui>Tambah jenis bahan</Ui> di atas tabel.
+
+2. Isi <Ui>Nama</Ui>, <Ui>Kategori</Ui>, dan <Ui>Satuan</Ui>, misalnya pcs. Ketiganya wajib.
+
+3. Isi kolom lain bila perlu: <Ui>Merek</Ui>, <Ui>Spesifikasi</Ui>, <Ui>Keterangan kemasan</Ui>, <Ui>Ambang stok menipis</Ui>, dan <Ui>Maksimal per permintaan</Ui>.
+
+4. Isi <Ui>Stok awal</Ui>. Boleh 0.
+
+5. Tekan <Ui>Tambah jenis bahan</Ui>.
+
+</Steps>
+
+Muncul notifikasi <Ui>Jenis bahan ditambahkan</Ui>.
+
+## Mengubah dan menyembunyikan bahan
+
+Tekan <Ui>Ubah</Ui> pada baris bahan, ubah datanya, lalu tekan <Ui>Simpan</Ui>. Matikan <Ui>Aktif</Ui> untuk menyembunyikan bahan dari siswa. Riwayatnya tetap.
+
+## Melihat riwayat
+
+Tekan <Ui>Riwayat</Ui> untuk melihat 50 pergerakan terakhir. Jenis pergerakannya <Ui>Stok awal</Ui>, <Ui>Tambah stok</Ui>, <Ui>Diserahkan</Ui>, dan <Ui>Koreksi</Ui>.
+
+## Kapan bahan masuk Stok menipis
+
+Bila saldo sama dengan atau di bawah ambang, bahan itu masuk antrean <Ui>Stok menipis</Ui> di Meja Toolman.
+
+Stok yang ditampilkan ke siswa adalah saldo dikurangi jumlah yang sudah disetujui tetapi belum diserahkan.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Saldo baru saja berubah menjadi 48. Hitung ulang, lalu coba lagi." penyebab="Saldo berubah saat jendela koreksi terbuka.">
+Hitung ulang stok fisik, lalu koreksi lagi.
+</Galat>
+
+<Galat pesan="Jumlahnya sama dengan saldo, tidak ada yang dikoreksi." penyebab="Jumlah sebenarnya sama dengan saldo sekarang.">
+Tidak perlu koreksi.
+</Galat>
+
+<Galat pesan="Jenis dengan nama, merek, dan spesifikasi ini sudah ada di Katalog." penyebab="Jenis bahan yang sama sudah ada.">
+Pakai jenis yang sudah ada, lalu tambah stoknya.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

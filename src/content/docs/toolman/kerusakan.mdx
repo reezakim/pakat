@@ -1,0 +1,45 @@
+---
+title: Meneruskan kerusakan ke Kaprog
+description: Mengirim kasus barang rusak dari antrean Rusak, belum diteruskan ke Kaprog.
+peran: toolman
+fakta: ["2.2.7", "2.3.3", "3.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Teruskan ke Kaprog</Ui> di antrean <Ui>Rusak, belum diteruskan</Ui>, tambahkan catatan bila perlu, lalu tekan <Ui>Teruskan</Ui>. Setelah itu Kaprog yang menindaklanjuti.
+
+## Langkah
+
+<Steps>
+
+1. Di antrean <Ui>Rusak, belum diteruskan</Ui>, tekan <Ui>Teruskan ke Kaprog</Ui>.
+
+2. Baca catatan kerusakan yang tercatat saat pemeriksaan.
+
+3. Bila perlu, isi <Ui>Catatan tambahan (opsional)</Ui>. Catatan ini dibaca Kaprog dan Admin. Siswa tidak melihatnya.
+
+4. Tekan <Ui>Teruskan</Ui>.
+
+</Steps>
+
+<Shot id="26" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Laporan diteruskan</Ui>. Status kasus menjadi <Ui>Menunggu Kaprog</Ui> dan kasusnya tampil di menu <Ui>Tindak lanjut</Ui>. Toolman bisa membaca menu itu, tetapi tidak bisa mengubahnya.
+
+Kaprog atau Admin lalu mengirim pesan ke siswa atau menutup kasus tanpa perbaikan.
+
+Bila barang sudah diperbaiki, ubah kondisi aset kembali menjadi Baik atau Kurang baik di menu <Ui>Aset</Ui>. Status kasus otomatis menjadi <Ui>Sudah diperbaiki</Ui>.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Laporan ini sudah diteruskan atau sudah selesai. Status saat ini: Menunggu Kaprog." penyebab="Kasus sudah diteruskan, mungkin oleh petugas lain.">
+Muat ulang halaman.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

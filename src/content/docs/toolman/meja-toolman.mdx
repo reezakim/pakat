@@ -1,0 +1,66 @@
+---
+title: Membaca Meja Toolman
+description: Sembilan antrean di Meja Toolman, urutannya, dan tombol di setiap antrean.
+peran: toolman
+fakta: ["2.2.1", "2.2.2"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+<Ui>Meja Toolman</Ui> berisi semua pekerjaan harian dalam sembilan antrean. Kerjakan dari antrean paling atas.
+
+Halaman ini terbuka otomatis setelah Toolman atau Admin masuk.
+
+<Shot id="19" />
+
+## Antrean dan tombolnya
+
+| Urutan | Antrean | Tombol | Isinya |
+|---|---|---|---|
+| 1 | <Ui>Menunggu persetujuan</Ui> | <Ui>Tinjau</Ui> | Pengajuan Pinjam dan Minta yang baru masuk. |
+| 2 | <Ui>Tambah waktu menunggu</Ui> | <Ui>Setujui</Ui>, <Ui>Tolak</Ui> | Permintaan tambah waktu dari siswa. |
+| 3 | <Ui>Siap diambil</Ui> | <Ui>Serahkan</Ui> | Pengajuan yang sudah disetujui, menunggu siswa datang. |
+| 4 | <Ui>Sedang dipinjam</Ui> | <Ui>Terima kembali</Ui> | Barang di tangan siswa, waktu kembali terdekat di atas. |
+| 5 | <Ui>Menunggu pemeriksaan</Ui> | <Ui>Periksa</Ui> | Barang yang sudah diterima, belum diperiksa. |
+| 6 | <Ui>Rusak, belum diteruskan</Ui> | <Ui>Teruskan ke Kaprog</Ui> | Barang yang rusak saat diperiksa. |
+| 7 | <Ui>Siswa kena sanksi</Ui> | <Ui>Cabut sanksi</Ui> | Siswa yang terlambat mengembalikan barang. |
+| 8 | <Ui>Stok menipis</Ui> | <Ui>Tambah stok</Ui> | Bahan habis pakai yang saldonya mencapai ambang. |
+| 9 | <Ui>Perlu verifikasi</Ui> | <Ui>Verifikasi</Ui> | Aset yang kondisinya belum dipastikan. |
+
+Judul antrean memuat jumlah barisnya, misalnya Menunggu persetujuan (3). Setiap antrean berisi 10 baris per halaman dan diperbarui otomatis tiap 30 detik.
+
+## Mencari pekerjaan
+
+Ketik di <Ui>Cari pekerjaan</Ui>: nama siswa, kelas, nomor inventaris, atau barang. Semua antrean tersaring sekaligus.
+
+Bila tidak ada yang cocok, tertulis <Ui>Tidak ada yang cocok</Ui>.
+
+## Isi baris
+
+- **Menunggu persetujuan, Siap diambil, Sedang dipinjam**: foto dan nama siswa, kelas, barang, nomor inventaris, waktu, dan status. Sebelum unit dipilih, yang tampil nomor transaksinya.
+- Waktunya tertulis sebagai waktu kembali, atau terlambat bila waktunya sudah lewat. Untuk Minta tertulis tanpa waktu kembali.
+- Pengajuan yang lewat batas jam diberi lencana Setelah diikuti jamnya, misalnya Setelah 13.00.
+- **Tambah waktu menunggu**: barang, nomor transaksi, alasan siswa, waktu kembali sekarang, dan waktu yang diminta. Waktunya merah bila waktu kembali sekarang sudah lewat.
+- **Menunggu pemeriksaan**: barang, nomor inventaris, waktu diterima, dan waktu kembali.
+- **Rusak, belum diteruskan**: barang, nomor inventaris, catatan kerusakan, dan waktu dicatat.
+- **Siswa kena sanksi**: barang dan nomor transaksi yang terlambat, sisa waktu sanksi, dan statusnya. Sanksi yang belum mulai bertuliskan <Ui>Mulai saat siswa menekan Pinjam</Ui>.
+- **Stok menipis**: sisa, ambang, dan lencana <Ui>Habis</Ui> atau <Ui>Menipis</Ui>.
+- **Perlu verifikasi**: foto, barang, nomor inventaris, dan lokasi.
+
+## Menu Toolman
+
+| Grup | Menu | Untuk apa |
+|---|---|---|
+| Operasional | <Ui>Meja Toolman</Ui> | Semua antrean pekerjaan harian. |
+| Operasional | <Ui>Pengajuan</Ui> | Daftar semua transaksi Pinjam dan Minta. |
+| Operasional | <Ui>Tindak lanjut</Ui> | Kasus kerusakan yang sudah diteruskan ke Kaprog. Toolman hanya membaca. |
+| Data | <Ui>Katalog</Ui>, <Ui>Aset</Ui>, <Ui>Kategori</Ui>, <Ui>Stok</Ui>, <Ui>Tipe</Ui>, <Ui>Lokasi</Ui>, <Ui>Pabrikan</Ui> | Data barang. |
+| Admin | <Ui>Pengguna</Ui> | Melihat, membuat, dan mengubah akun siswa. |
+| Akun | <Ui>Profil saya</Ui> | Data akun sendiri dan ganti kata sandi. |
+
+## Kalau tidak berhasil
+
+Arti pesan merah ada di [Cari pesan galat](/rujukan/pesan/), bagian Toolman.

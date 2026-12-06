@@ -1,0 +1,102 @@
+---
+title: Kamus istilah
+description: Arti istilah yang tampil di layar PIKAT, seperti Waktu kembali, Keranjang, Sanksi, dan Tindak lanjut.
+peran: semua
+fakta: ["3.1", "3.3"]
+tableOfContents:
+  maxHeadingLevel: 3
+---
+
+import Ui from '../../../components/Ui.astro';
+
+Istilah di halaman ini ditulis persis seperti di layar PIKAT. Arti setiap status ada di [Semua status](/rujukan/status/).
+
+## Pinjam dan Minta
+
+### Pinjam
+
+Barang yang dipinjam per unit dan wajib dikembalikan. Contohnya Router Mikrotik 951 hAP atau Laptop Acer.
+
+### Minta
+
+Barang habis pakai yang diberikan menurut jumlah dan tidak dikembalikan. Contohnya Connector RJ45.
+
+### Keranjang
+
+Daftar barang yang akan diajukan. Paling banyak 20 barang.
+
+## Waktu
+
+### Waktu kembali
+
+Batas waktu barang Pinjam diterima kembali oleh Toolman.
+
+### Waktu kembali yang diminta
+
+Waktu yang diisi siswa saat mengajukan. Berlaku selama pengajuan belum disetujui.
+
+### Waktu kembali yang disetujui
+
+Waktu yang ditetapkan Toolman saat menyetujui. Waktu inilah yang dipakai untuk menilai terlambat atau tidak.
+
+### Waktu kembali sebelumnya dan baru
+
+<Ui>Waktu kembali sebelumnya</Ui> adalah waktu kembali sebelum tambah waktu disetujui. <Ui>Waktu kembali baru</Ui> adalah waktu kembali sesudahnya.
+
+### Terlambat
+
+Waktu kembali yang disetujui sudah lewat, dan masih ada unit yang belum diterima Toolman. Juga dipakai untuk unit yang diterima sesudah waktu kembali.
+
+### Tambah waktu
+
+Permintaan siswa untuk memundurkan waktu kembali. Baca [Mengajukan tambah waktu](/siswa/tambah-waktu/).
+
+### Batas jam
+
+Jam untuk satu jenis barang, setelah jam itu barang biasanya tidak dipinjamkan. Pengajuan sesudahnya tetap terkirim, dan Toolman melihat lencana "Setelah" diikuti jamnya, misalnya Setelah 13.00.
+
+## Sanksi dan kerusakan
+
+### Sanksi
+
+Larangan meminjam dan meminta selama 24 jam karena pernah terlambat mengembalikan. Baca [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/).
+
+### Tindak lanjut
+
+Penanganan barang yang kembali rusak, oleh Kaprog atau Admin.
+
+## Aset dan akun
+
+### Perlu verifikasi
+
+Penanda aset yang kondisinya belum dipastikan petugas. Aset ini belum bisa dipinjam.
+
+### Penempatan tetap
+
+Penanda aset berstatus <Ui>Terpasang tetap, tidak dipinjamkan</Ui>.
+
+### Arsip
+
+Akun yang diarsipkan tidak bisa masuk dan disembunyikan dari daftar. Riwayatnya tetap ada, dan akun bisa dipulihkan.
+
+### Kelas belum rapi
+
+Kelas yang tidak terbaca sebagai tingkat, jurusan, dan rombel. Akun dengan kelas ini tidak masuk penyaring kelas. Tulis kelas seperti XI TKJ 1.
+
+## Peran
+
+### Siswa
+
+Meminjam dan meminta barang lewat Katalog.
+
+### Toolman
+
+Petugas bengkel yang menyetujui pengajuan, menyerahkan, menerima kembali, dan memeriksa barang.
+
+### Kaprog
+
+Menindaklanjuti barang yang kembali rusak dan membaca Ringkasan.
+
+### Admin
+
+Punya semua kemampuan Toolman, ditambah mengelola semua akun, arsip, dan hapus massal.

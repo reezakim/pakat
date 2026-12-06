@@ -1,0 +1,80 @@
+---
+title: Menerima kembali dan memeriksa
+description: Menerima barang Pinjam yang dikembalikan siswa, lalu memeriksa setiap unit.
+peran: toolman
+fakta: ["2.2.5", "2.2.6", "4.3", "5.2.4"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Terima kembali</Ui> saat siswa menyerahkan barang, lalu periksa setiap unit lewat <Ui>Periksa</Ui>. Waktu terima menentukan siswa terlambat atau tidak.
+
+## Menerima kembali
+
+<Steps>
+
+1. Di antrean <Ui>Sedang dipinjam</Ui>, tekan <Ui>Terima kembali</Ui> pada transaksi siswa itu.
+
+2. Di <Ui>Unit yang diterima sekarang</Ui>, semua unit sudah tercentang. Hapus centang pada unit yang belum dikembalikan.
+
+3. Tekan <Ui>Terima kembali</Ui>.
+
+</Steps>
+
+<Shot id="24" />
+
+Muncul notifikasi <Ui>Barang diterima</Ui>. Unit berstatus Menunggu pemeriksaan dan belum bisa dipinjam sampai diperiksa.
+
+<Aside type="caution">
+Tekan <Ui>Terima kembali</Ui> saat barang benar-benar diserahkan. Waktu itu dicatat saat itu juga dan dipakai untuk menilai terlambat. Bila sesudah waktu kembali yang disetujui, siswa mendapat sanksi 24 jam.
+</Aside>
+
+## Memeriksa
+
+Pemeriksaan dilakukan per unit. Waktu pemeriksaan tidak memengaruhi terlambat atau tidak.
+
+<Steps>
+
+1. Di antrean <Ui>Menunggu pemeriksaan</Ui>, tekan <Ui>Periksa</Ui>.
+
+2. Pilih <Ui>Hasil pemeriksaan</Ui>: <Ui>Layak, kembali tersedia</Ui> atau <Ui>Rusak, perlu tindak lanjut</Ui>.
+
+3. Pilih <Ui>Kondisi fisik sekarang</Ui>. Untuk hasil layak: <Ui>Baik</Ui> atau <Ui>Kurang baik</Ui>. Untuk hasil rusak: <Ui>Rusak berat</Ui>.
+
+4. Isi catatan. Untuk hasil rusak, <Ui>Catatan kerusakan</Ui> wajib diisi.
+
+5. Tekan <Ui>Selesai periksa</Ui>.
+
+</Steps>
+
+<Shot id="25" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Pemeriksaan selesai</Ui>.
+
+- **Layak**: unit kembali tersedia untuk dipinjam.
+- **Rusak**: aset menjadi Dalam perbaikan, dan kasus kerusakan baru masuk antrean <Ui>Rusak, belum diteruskan</Ui>. Lanjutkan ke [Meneruskan kerusakan ke Kaprog](/toolman/kerusakan/).
+
+## Kalau tidak berhasil
+
+<Galat pesan="Ada permintaan tambah waktu yang belum diputuskan. Putuskan dulu." penyebab="Siswa mengajukan tambah waktu yang belum disetujui atau ditolak.">
+Putuskan permintaannya di antrean <Ui>Tambah waktu menunggu</Ui>, lalu terima kembali. Baca [Memutuskan tambah waktu](/toolman/tambah-waktu/).
+</Galat>
+
+<Galat pesan="Pilih minimal satu unit yang diterima." penyebab="Semua centang dihapus.">
+Centang unit yang benar-benar dikembalikan.
+</Galat>
+
+<Galat pesan="Hasil rusak harus dicatat dengan kondisi Rusak berat." penyebab="Hasil rusak dipasangkan dengan kondisi lain.">
+Pilih <Ui>Rusak berat</Ui>.
+</Galat>
+
+<Galat pesan="Catatan kerusakan wajib diisi supaya bisa ditindaklanjuti." penyebab="Kolom Catatan kerusakan kosong.">
+Tulis kerusakan yang terlihat. Catatan ini dibaca Kaprog.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

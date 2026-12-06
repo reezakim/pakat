@@ -1,0 +1,64 @@
+---
+title: Mengubah profil
+description: Mengubah nama lengkap, NIS, dan foto profil di Profil saya.
+peran: siswa
+fakta: ["2.1.8", "1.8"]
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Buka <Ui>Profil saya</Ui>, tekan <Ui>Ubah profil</Ui>, ubah datanya, lalu tekan <Ui>Simpan</Ui>. Kamu bisa mengubah nama lengkap, NIS, dan foto profil.
+
+Kelas dan nama pengguna hanya bisa diubah petugas.
+
+## Langkah
+
+<Steps>
+
+1. Buka <Ui>Profil saya</Ui>.
+
+2. Tekan <Ui>Ubah profil</Ui>.
+
+3. Ubah <Ui>Nama lengkap</Ui>, <Ui>NIS</Ui>, atau <Ui>Foto profil</Ui>.
+
+4. Tekan <Ui>Simpan</Ui>.
+
+</Steps>
+
+<Shot id="18" />
+
+Bila berhasil, muncul notifikasi <Ui>Profil disimpan</Ui>.
+
+## Aturan isian
+
+- <Ui>Nama lengkap</Ui> wajib, paling banyak 255 karakter.
+- <Ui>NIS</Ui> hanya angka, paling banyak 20 digit, dan tidak boleh sama dengan akun lain.
+- <Ui>Foto profil</Ui>: JPG, PNG, atau WebP, paling besar 5 MB. Kosongkan bila tidak diganti.
+- Paling banyak 10 unggahan foto per menit.
+
+Foto diolah ulang oleh aplikasi. Lokasi GPS dan data tersembunyi lain di foto ikut terbuang.
+
+Foto profil hanya bisa dilihat kamu, Toolman, Admin, dan Kaprog.
+
+## Mengganti kata sandi
+
+Tekan <Ui>Ganti kata sandi</Ui> di halaman yang sama. Langkahnya ada di [Kata sandi dan ganti kata sandi pertama](/mulai/kata-sandi/).
+
+## Kalau tidak berhasil
+
+<Galat pesan="NIS ini sudah dipakai akun lain, hubungi Toolman." penyebab="NIS yang sama sudah tercatat di akun lain.">
+Periksa lagi NIS-mu. Bila sudah benar, sampaikan ke Toolman.
+</Galat>
+
+<Galat pesan="Ukuran foto maksimal 5 MB." penyebab="Ukuran foto lebih dari 5 MB.">
+Perkecil fotonya atau pilih foto lain.
+</Galat>
+
+<Galat pesan="Berkas bukan foto. Gunakan JPG, PNG, atau WebP." penyebab="Berkas yang dipilih bukan JPG, PNG, atau WebP.">
+Pilih foto berformat JPG, PNG, atau WebP.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

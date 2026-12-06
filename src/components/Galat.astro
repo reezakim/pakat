@@ -1,0 +1,82 @@
+---
+/*
+ * Pesan galat dari aplikasi.
+ * <Galat pesan="..." penyebab="...">Yang dilakukan</Galat>
+ */
+interface Props {
+	pesan: string;
+	judul?: string;
+	penyebab?: string;
+}
+const { pesan, judul, penyebab } = Astro.props;
+---
+
+<div class="galat">
+	<div class="kutip">
+		<svg class="ikon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+			<circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+			<path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+			<circle cx="10" cy="14.2" r="1.2" fill="currentColor"></circle>
+		</svg>
+		<p>
+			<span class="sr-only">Pesan di PIKAT: </span>
+			{judul && <strong class="judul">{judul}</strong>}
+			<span class="pesan">{pesan}</span>
+		</p>
+	</div>
+	<div class="baris"><strong>Penyebab</strong> <span>{penyebab ? penyebab : <slot name="penyebab" />}</span></div>
+	<div class="baris"><strong>Yang dilakukan</strong> <span class="langkah"><slot /></span></div>
+</div>
+
+<style>
+	.galat {
+		margin-block: 1.25rem;
+		border: 1px solid var(--error-rule);
+		border-inline-start: 4px solid var(--error);
+		border-radius: var(--radius-sm) var(--radius) var(--radius) var(--radius-sm);
+		background: var(--panel);
+		overflow: hidden;
+	}
+	.kutip {
+		display: flex;
+		gap: 0.6rem;
+		padding: 0.75rem 1rem;
+		background: var(--error-bg);
+		border-bottom: 1px solid var(--error-rule);
+	}
+	.ikon {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.15rem;
+		color: var(--error);
+	}
+	.kutip p {
+		margin: 0 !important;
+		color: var(--ink);
+		font-weight: 650;
+	}
+	.judul {
+		display: block;
+		color: var(--error);
+		font-weight: 750;
+	}
+	.baris {
+		display: grid;
+		gap: 0.1rem;
+		padding: 0.6rem 1rem 0;
+		margin: 0 !important;
+	}
+	.baris:last-child {
+		padding-bottom: 0.8rem;
+	}
+	.baris > strong {
+		font-size: var(--sl-text-sm);
+		color: var(--ink-soft);
+		font-weight: 700;
+	}
+	.langkah :global(p) {
+		display: inline;
+		margin: 0;
+	}
+</style>

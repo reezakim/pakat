@@ -1,0 +1,92 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { APP_URL } from '../../config';
+---
+
+<div class="header">
+	<div class="title-wrapper sl-flex"><SiteTitle /></div>
+	<div class="sl-flex print:hidden"><Search /></div>
+	<div class="sl-flex print:hidden right-group">
+		<div class="sl-hidden md:sl-flex"><ThemeSelect /></div>
+		<a class="buka-pikat" href={APP_URL}>Buka PIKAT</a>
+	</div>
+</div>
+
+<style>
+	.header {
+		display: flex;
+		gap: var(--sl-nav-gap);
+		justify-content: space-between;
+		align-items: center;
+		height: 100%;
+	}
+	.title-wrapper {
+		overflow: clip;
+		padding: 0.25rem;
+		margin: -0.25rem;
+		min-width: 0;
+	}
+	.right-group {
+		gap: 1rem;
+		align-items: center;
+	}
+	.buka-pikat {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border-radius: var(--radius-sm);
+		background: var(--brand);
+		color: var(--brand-ink);
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.buka-pikat:hover {
+		filter: brightness(1.08);
+	}
+
+	/* HP: tombol tetap di bawah layar */
+	@media (max-width: 49.99em) {
+		.buka-pikat {
+			position: fixed;
+			inset-inline: 0.75rem;
+			bottom: 0.75rem;
+			min-height: 3rem;
+			font-size: 1.0625rem;
+			box-shadow: 0 0 0 0.75rem var(--sl-color-bg);
+			z-index: var(--sl-z-index-navbar);
+		}
+	}
+
+	@media (min-width: 50rem) {
+		:global(:root[data-has-sidebar]) {
+			--__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+		}
+		:global(:root:not([data-has-toc])) {
+			--__toc-width: 0rem;
+		}
+		.header {
+			--__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+			--__main-column-fr: calc(
+				(
+						100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+							(2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+							var(--sl-content-width)
+					) / 2
+			);
+			display: grid;
+			grid-template-columns:
+				minmax(
+					calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+					auto
+				)
+				1fr
+				auto;
+			align-content: center;
+		}
+	}
+</style>

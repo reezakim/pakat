@@ -1,0 +1,105 @@
+---
+title: Menyetujui atau menolak pengajuan
+description: Memilih unit, menetapkan waktu kembali, menentukan jumlah Minta, atau menolak dengan alasan.
+peran: toolman
+fakta: ["2.2.3", "5.2.2", "5.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Tinjau</Ui> di antrean <Ui>Menunggu persetujuan</Ui>. Untuk Pinjam, pilih unit dan waktu kembali. Untuk Minta, tentukan jumlah yang diberikan.
+
+Jendela <Ui>Tinjau pengajuan</Ui> diawali ringkasan: siswa, kelas, barang, tujuan, dan untuk Pinjam waktu kembali yang diminta. Tombol <Ui>Tinjau</Ui> juga ada di detail <Ui>Pengajuan</Ui>.
+
+## Menyetujui Pinjam
+
+<Steps>
+
+1. Tekan <Ui>Tinjau</Ui>.
+
+2. Untuk setiap barang, pilih satu unit di kolom <Ui>Pilih unit</Ui>. Setiap pilihan menampilkan nomor inventaris, kondisi, dan lokasi.
+
+3. Periksa <Ui>Waktu kembali yang disetujui</Ui>. Awalnya sama dengan waktu yang diminta siswa. Ubah bila perlu.
+
+4. Tekan <Ui>Setujui</Ui>.
+
+</Steps>
+
+<Shot id="20" />
+
+Muncul notifikasi <Ui>Pengajuan disetujui</Ui>. Unit sudah dialokasikan, tetapi asetnya belum berstatus dipinjam. Serahkan saat siswa datang mengambil. Baca [Menyerahkan barang](/toolman/serah-terima/).
+
+Waktu kembali yang disetujui inilah yang dipakai untuk menilai terlambat atau tidak.
+
+## Unit yang tidak bisa dipilih
+
+Unit yang tidak layak ada di bawah daftar dan tidak bisa dipilih. Keterangannya berisi alasannya:
+
+- <Ui>Unit ini sudah diarsipkan.</Ui>
+- <Ui>Unit ini perlu diverifikasi Toolman dulu sebelum bisa dipinjam.</Ui>
+- Unit ini terpasang tetap di lokasi tertentu.
+- <Ui>Unit ini tidak bisa dipinjam: kondisinya rusak berat.</Ui>
+- <Ui>Unit ini tidak bisa dipinjam: kondisinya belum diperiksa.</Ui>
+- Unit ini tidak bisa dipinjam karena statusnya bukan Tersedia, misalnya dalam perbaikan.
+- <Ui>Unit ini baru saja dialokasikan ke pengajuan lain. Pilih unit lain.</Ui>
+
+## Menyetujui Minta
+
+<Steps>
+
+1. Tekan <Ui>Tinjau</Ui>.
+
+2. Untuk setiap barang, isi jumlah yang diberikan. Kolomnya sudah berisi jumlah terbesar yang boleh diberikan. Isi 0 bila barang itu tidak diberikan.
+
+3. Tekan <Ui>Setujui</Ui>.
+
+</Steps>
+
+<Shot id="21" />
+
+Muncul notifikasi <Ui>Permintaan disetujui</Ui>. Stok baru berkurang saat barang diserahkan.
+
+Jumlah yang boleh diberikan paling banyak yang terkecil di antara jumlah diminta, stok tersedia, dan batas per permintaan. Barang yang diberi 0 berstatus <Ui>Ditolak</Ui>.
+
+## Menolak
+
+<Steps>
+
+1. Tekan <Ui>Tolak</Ui> di bawah jendela Tinjau.
+
+2. Isi <Ui>Alasan penolakan</Ui>. Siswa akan membaca alasan ini, jadi tulis langkah yang bisa siswa lakukan.
+
+3. Tekan <Ui>Tolak pengajuan</Ui>.
+
+</Steps>
+
+<Shot id="22" />
+
+Muncul notifikasi <Ui>Pengajuan ditolak</Ui>.
+
+## Pengajuan setelah batas jam
+
+Pengajuan yang lewat batas jam diberi lencana Setelah diikuti jamnya. Tidak ada penolakan otomatis. Putuskan sendiri apakah barang itu masih bisa dikembalikan tepat waktu.
+
+## Kalau tidak berhasil
+
+<Galat pesan="Pilih unit untuk setiap barang sebelum menyetujui." penyebab="Ada barang yang unitnya belum dipilih.">
+Pilih unit di setiap kolom, lalu tekan <Ui>Setujui</Ui>.
+</Galat>
+
+<Galat pesan="Waktu kembali yang disetujui harus setelah waktu sekarang." penyebab="Waktu yang diminta siswa sudah lewat saat ditinjau.">
+Ubah <Ui>Waktu kembali yang disetujui</Ui> menjadi setelah waktu sekarang.
+</Galat>
+
+<Galat pesan="Semua jumlah 0. Gunakan Tolak dan tulis alasannya." penyebab="Semua barang diberi jumlah 0.">
+Tekan <Ui>Tolak</Ui> dan tulis alasannya.
+</Galat>
+
+<Galat pesan="Pengajuan ini sudah diproses. Status saat ini: Disetujui, siap diambil." penyebab="Pengajuan sudah diproses petugas lain.">
+Muat ulang halaman dan lanjutkan dari status itu.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

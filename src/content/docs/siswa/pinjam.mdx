@@ -1,0 +1,86 @@
+---
+title: Mengajukan pinjaman
+description: Pilih barang di Katalog, isi tujuan dan waktu kembali, lalu kirim satu pengajuan ke Toolman.
+peran: siswa
+fakta: ["2.1.3", "4.1", "4.2", "4.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Kamu memilih barang di Katalog, lalu mengirim satu pengajuan untuk semua barang di keranjang. Toolman yang menyetujui dan menyerahkan barangnya.
+
+## Sebelum mulai
+
+- Kamu tidak sedang terlambat mengembalikan barang dan tidak sedang kena sanksi.
+- Kamu tidak sedang memegang barang jenis yang sama. Satu siswa paling banyak memegang 1 unit per jenis barang.
+
+## Langkah
+
+<Steps>
+
+1. Buka <Ui>Katalog</Ui>, tab <Ui>Pinjam</Ui>.
+
+2. Tekan <Ui>Pinjam</Ui> pada kartu barang, misalnya Router Mikrotik 951 hAP. Kartunya berubah menjadi <Ui>Di keranjang</Ui>.
+
+3. Ulangi untuk barang lain yang kamu butuhkan, misalnya LAN Tester.
+
+4. Tekan <Ui>Ajukan pinjaman</Ui> di bar keranjang.
+
+5. Isi <Ui>Tujuan</Ui>, misalnya: praktik konfigurasi jaringan.
+
+6. Isi <Ui>Waktu kembali</Ui>. Tekan <Ui>Sekarang</Ui>, lalu tekan <Ui>+30 menit</Ui> atau <Ui>+1 jam</Ui> sampai waktunya sesuai.
+
+7. Tekan <Ui>Ajukan</Ui>.
+
+</Steps>
+
+<Shot id="06" />
+
+<Shot id="07" />
+
+Salah memilih barang? Tekan <Ui>Hapus dari keranjang</Ui> pada kartunya sebelum mengajukan.
+
+<Aside type="tip">
+Waktu memakai format 24 jam, WIB. Di bawah kolom <Ui>Waktu kembali</Ui> tertulis kapan barang harus kembali dan berapa lama lagi dari sekarang. Baca kalimat itu sebelum menekan <Ui>Ajukan</Ui>.
+</Aside>
+
+## Barang dengan batas jam
+
+Beberapa barang biasanya tidak dipinjamkan setelah jam tertentu, misalnya 13.00 WIB. Bila jam itu sudah lewat, jendela pengajuan menampilkan kotak <Ui>Ajukan tetap</Ui> dan peringatannya.
+
+Centang <Ui>Ajukan tetap</Ui> bila kamu tetap butuh barangnya, lalu tekan <Ui>Ajukan tetap</Ui>. Pengajuanmu tetap terkirim, tetapi Toolman bisa menolaknya.
+
+<Shot id="08" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Pengajuan terkirim</Ui>, lalu halaman pindah ke <Ui>Pinjaman saya</Ui>. Keranjang dikosongkan.
+
+Pengajuanmu mendapat nomor transaksi yang diawali PJM, dengan status <Ui>Menunggu persetujuan</Ui>.
+
+Toolman bisa mengubah waktu kembali saat menyetujui. Waktu yang disetujui Toolman itulah yang berlaku. Saat statusnya menjadi <Ui>Disetujui, siap diambil</Ui>, datang ke Toolman untuk mengambil barangnya.
+
+Pantau semuanya di [Pinjaman saya](/siswa/pinjaman-saya/).
+
+## Kalau tidak berhasil
+
+<Galat judul="Keranjang penuh" pesan="Paling banyak 20 barang sekali ajukan. Ajukan dulu, lalu pilih lagi." penyebab="Keranjang sudah berisi 20 barang.">
+Ajukan dulu barang yang sudah di keranjang, lalu pilih barang berikutnya.
+</Galat>
+
+<Galat pesan="Waktu kembali harus setelah waktu sekarang." penyebab="Waktu yang kamu isi sudah lewat.">
+Tekan <Ui>Sekarang</Ui>, lalu tambah dengan <Ui>+30 menit</Ui> atau <Ui>+1 jam</Ui>.
+</Galat>
+
+<Galat pesan="Kamu masih meminjam Laptop Acer (PJM-20261207-0004). Kembalikan dulu sebelum meminjam lagi." penyebab="Kamu masih memegang barang jenis yang sama. Pengajuannya menunggu persetujuan, sudah disetujui, atau barangnya sedang kamu pinjam.">
+Kembalikan barang itu ke Toolman. Setelah Toolman menerimanya, jenis itu bisa kamu pinjam lagi.
+</Galat>
+
+<Galat pesan="Ada barang yang sudah tidak dapat dipinjam. Muat ulang katalog." penyebab="Salah satu barang di keranjang sudah tidak bisa dipinjam saat pengajuan dikirim.">
+Muat ulang halaman Katalog, periksa keranjang, lalu ajukan lagi.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

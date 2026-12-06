@@ -1,0 +1,267 @@
+---
+/*
+ * Pemecah masalah bercabang: "Kenapa saya tidak bisa meminjam?"
+ * Berdasarkan sumber fakta aplikasi: login, katalog, pengajuan, sanksi, dan pesan galat.
+ * Tanpa JS komponen ini tersembunyi; isi artikel di bawahnya tetap lengkap.
+ */
+interface Tanya {
+	jenis: 'tanya';
+	teks: string;
+	ya: string;
+	tidak: string;
+}
+interface Jawab {
+	jenis: 'jawab';
+	judul: string;
+	isi: string[];
+	tautan: { href: string; teks: string };
+}
+type Langkah = Tanya | Jawab;
+
+const langkah: Record<string, Langkah> = {
+	mulai: {
+		jenis: 'tanya',
+		teks: 'Apakah kamu bisa membuka menu Katalog?',
+		ya: 'notif',
+		tidak: 'sandi',
+	},
+	notif: {
+		jenis: 'tanya',
+		teks: 'Saat menekan Pinjam, apakah muncul notifikasi "Belum bisa meminjam"?',
+		ya: 'kembalikan',
+		tidak: 'adaBarang',
+	},
+	kembalikan: {
+		jenis: 'tanya',
+		teks: 'Apakah isinya meminta kamu mengembalikan barang dulu karena sudah terlambat?',
+		ya: 'jTerlambat',
+		tidak: 'tunggu',
+	},
+	tunggu: {
+		jenis: 'tanya',
+		teks: 'Apakah isinya meminta kamu menunggu, dengan hitungan jam, menit, dan detik?',
+		ya: 'jSanksi',
+		tidak: 'jPesan',
+	},
+	adaBarang: {
+		jenis: 'tanya',
+		teks: 'Apakah barang yang kamu cari ada di Katalog, tab Pinjam?',
+		ya: 'adaTombol',
+		tidak: 'jTidakTampil',
+	},
+	adaTombol: {
+		jenis: 'tanya',
+		teks: 'Apakah tombol Pinjam ada di kartu barang itu?',
+		ya: 'penuh',
+		tidak: 'sudahPinjam',
+	},
+	sudahPinjam: {
+		jenis: 'tanya',
+		teks: 'Apakah kartunya bertuliskan "Sudah kamu pinjam"?',
+		ya: 'jMemegang',
+		tidak: 'jHabis',
+	},
+	penuh: {
+		jenis: 'tanya',
+		teks: 'Apakah muncul notifikasi "Keranjang penuh"?',
+		ya: 'jPenuh',
+		tidak: 'jPesan',
+	},
+	sandi: {
+		jenis: 'jawab',
+		judul: 'Kata sandimu belum diganti',
+		isi: [
+			'Selama kata sandi dari petugas belum diganti, setiap halaman membawamu ke Profil saya.',
+			'Tekan Ganti kata sandi, isi kata sandi lama dan kata sandi baru, lalu simpan. Menu lain terbuka setelah itu.',
+		],
+		tautan: { href: '/mulai/kata-sandi/', teks: 'Kata sandi dan ganti kata sandi pertama' },
+	},
+	jTerlambat: {
+		jenis: 'jawab',
+		judul: 'Kamu masih memegang barang yang terlambat',
+		isi: [
+			'Waktu kembali barang itu sudah lewat. Kamu tidak bisa Pinjam atau Minta sampai barangnya diterima Toolman.',
+			'Bawa barangnya ke Toolman sekarang. Setelah diterima, sanksi 24 jam tercatat dan mulai saat kamu menekan Pinjam atau Minta.',
+		],
+		tautan: { href: '/siswa/terlambat-dan-sanksi/', teks: 'Terlambat dan sanksi 24 jam' },
+	},
+	jSanksi: {
+		jenis: 'jawab',
+		judul: 'Sanksi 24 jam sedang berjalan',
+		isi: [
+			'Kamu pernah terlambat mengembalikan barang. Selama 24 jam kamu tidak bisa meminjam atau meminta.',
+			'Tunggu sampai waktu yang tertulis di pesan. Sanksi bisa dicabut lebih awal oleh Toolman atau Admin, dengan alasan yang dicatat.',
+		],
+		tautan: { href: '/siswa/terlambat-dan-sanksi/', teks: 'Terlambat dan sanksi 24 jam' },
+	},
+	jTidakTampil: {
+		jenis: 'jawab',
+		judul: 'Barangnya tidak tampil di Katalog',
+		isi: [
+			'Coba kata lain di Cari barang, atau pilih Semua kategori.',
+			'Bila tetap tidak ada, barang itu mungkin tidak dibuka untuk dipinjam siswa, bahan habis pakai di tab Minta, atau semua unitnya belum diperiksa petugas. Tanyakan ke Toolman.',
+		],
+		tautan: { href: '/siswa/cari-barang/', teks: 'Mencari barang di Katalog' },
+	},
+	jMemegang: {
+		jenis: 'jawab',
+		judul: 'Kamu sedang memegang barang jenis itu',
+		isi: [
+			'Satu siswa paling banyak memegang 1 unit per jenis barang. Itu termasuk pengajuan yang masih menunggu atau sudah disetujui.',
+			'Jenis itu bisa kamu pinjam lagi setelah Toolman menerima barangnya kembali. Jenis barang lain tetap boleh kamu pinjam.',
+		],
+		tautan: { href: '/siswa/pinjaman-saya/', teks: 'Memantau pinjaman dan arti statusnya' },
+	},
+	jHabis: {
+		jenis: 'jawab',
+		judul: 'Tidak ada unit yang tersedia',
+		isi: [
+			'Semua unit sedang dipakai siswa lain, sedang diperbaiki, menunggu diperiksa, atau sudah dipilih untuk pengajuan lain.',
+			'Lihat daftar peminjam di kartu untuk tahu sampai kapan unitnya dipakai. Coba lagi nanti.',
+		],
+		tautan: { href: '/siswa/cari-barang/', teks: 'Mencari barang di Katalog' },
+	},
+	jPenuh: {
+		jenis: 'jawab',
+		judul: 'Keranjangmu sudah berisi 20 barang',
+		isi: ['Satu pengajuan paling banyak 20 barang. Ajukan dulu barang yang ada di keranjang, lalu pilih lagi.'],
+		tautan: { href: '/siswa/pinjam/', teks: 'Mengajukan pinjaman' },
+	},
+	jPesan: {
+		jenis: 'jawab',
+		judul: 'Cari arti pesan yang kamu lihat',
+		isi: ['Ketik beberapa kata dari pesan merah itu di halaman Cari pesan galat. Penyebab dan yang harus dilakukan ada di sana.'],
+		tautan: { href: '/rujukan/pesan/', teks: 'Cari pesan galat' },
+	},
+};
+---
+
+<section class="pemecah" data-pemecah hidden aria-labelledby="judul-pemecah">
+	<h2 id="judul-pemecah">Cari penyebabnya</h2>
+	<p class="ket">Jawab beberapa pertanyaan. Penjelasan lengkap ada di bawah.</p>
+	{
+		Object.entries(langkah).map(([id, l]) => (
+			<div class="langkah" data-langkah={id} hidden>
+				{l.jenis === 'tanya' ? (
+					<>
+						<p class="tanya" tabindex="-1">{l.teks}</p>
+						<div class="tombol">
+							<button type="button" data-ke={l.ya}>Ya</button>
+							<button type="button" data-ke={l.tidak}>Tidak</button>
+						</div>
+					</>
+				) : (
+					<>
+						<p class="judul-jawab" tabindex="-1">{l.judul}</p>
+						{l.isi.map((p) => (
+							<p>{p}</p>
+						))}
+						<p>
+							Selengkapnya: <a href={l.tautan.href}>{l.tautan.teks}</a>
+						</p>
+					</>
+				)}
+			</div>
+		))
+	}
+	<div class="nav">
+		<button type="button" class="kedua" data-kembali hidden>Kembali</button>
+		<button type="button" class="kedua" data-ulang hidden>Mulai lagi</button>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-pemecah]').forEach((akar) => {
+		akar.hidden = false;
+		const semua = [...akar.querySelectorAll<HTMLElement>('[data-langkah]')];
+		const kembali = akar.querySelector<HTMLButtonElement>('[data-kembali]')!;
+		const ulang = akar.querySelector<HTMLButtonElement>('[data-ulang]')!;
+		const jejak: string[] = [];
+
+		const tampil = (id: string, fokus: boolean) => {
+			semua.forEach((el) => (el.hidden = el.dataset.langkah !== id));
+			kembali.hidden = jejak.length === 0;
+			ulang.hidden = jejak.length === 0;
+			if (fokus) akar.querySelector<HTMLElement>(`[data-langkah="${id}"] [tabindex="-1"]`)?.focus();
+		};
+
+		akar.querySelectorAll<HTMLButtonElement>('[data-ke]').forEach((b) => {
+			b.addEventListener('click', () => {
+				const sekarang = semua.find((el) => !el.hidden)?.dataset.langkah;
+				if (sekarang) jejak.push(sekarang);
+				tampil(b.dataset.ke!, true);
+			});
+		});
+		kembali.addEventListener('click', () => {
+			const id = jejak.pop();
+			if (id) tampil(id, true);
+		});
+		ulang.addEventListener('click', () => {
+			jejak.length = 0;
+			tampil('mulai', true);
+		});
+		tampil('mulai', false);
+	});
+</script>
+
+<style>
+	.pemecah {
+		margin-block: 1.5rem;
+		padding: 1rem;
+		border: 1px solid var(--rule);
+		border-inline-start: 4px solid var(--role-siswa);
+		border-radius: var(--radius-sm) var(--radius) var(--radius) var(--radius-sm);
+		background: var(--panel);
+	}
+	.pemecah h2 {
+		margin-top: 0;
+		font-size: var(--sl-text-h3);
+	}
+	.ket {
+		color: var(--ink-soft);
+		margin-top: 0.25rem;
+	}
+	.tanya,
+	.judul-jawab {
+		font-weight: 700;
+		font-size: 1.125rem;
+		color: var(--ink);
+		margin-top: 0.75rem;
+	}
+	.judul-jawab {
+		color: var(--ink);
+	}
+	.tombol,
+	.nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+	}
+	.tombol > *,
+	.nav > * {
+		margin: 0 !important;
+	}
+	button {
+		min-height: 2.75rem;
+		min-width: 5.5rem;
+		padding: 0 1rem;
+		border: 2px solid var(--link);
+		border-radius: var(--radius-sm);
+		background: var(--brand);
+		color: var(--brand-ink);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	button.kedua {
+		background: transparent;
+		color: var(--link);
+	}
+	.langkah p {
+		margin-top: 0.5rem;
+	}
+	[hidden] {
+		display: none !important;
+	}
+</style>

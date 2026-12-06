@@ -1,0 +1,53 @@
+---
+title: Mencabut sanksi
+description: Mencabut semua sanksi seorang siswa lebih awal, dengan alasan yang tercatat.
+peran: toolman
+fakta: ["2.2.9", "4.5", "5.2.5"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Tekan <Ui>Cabut sanksi</Ui>, isi alasannya, lalu tekan <Ui>Cabut sanksi</Ui> lagi. Semua sanksi siswa itu yang menunggu atau berjalan dicabut sekaligus, dan siswa langsung bisa meminjam lagi.
+
+Yang bisa mencabut sanksi adalah Toolman dan Admin. Kaprog tidak bisa.
+
+## Langkah
+
+<Steps>
+
+1. Tekan <Ui>Cabut sanksi</Ui> di antrean <Ui>Siswa kena sanksi</Ui>. Tombol yang sama ada di Profil siswa, lewat menu <Ui>Pengguna</Ui>.
+
+2. Isi <Ui>Alasan pencabutan</Ui>. Alasan ini tercatat di riwayat siswa dan audit log.
+
+3. Tekan <Ui>Cabut sanksi</Ui>.
+
+</Steps>
+
+<Shot id="28" />
+
+Muncul notifikasi <Ui>Sanksi dicabut</Ui>.
+
+Tombol <Ui>Cabut sanksi</Ui> hanya tampil bila siswa punya sanksi yang menunggu atau berjalan.
+
+## Cara kerja sanksi
+
+- Sanksi tercatat saat unit diterima sesudah waktu kembali yang disetujui. Satu sanksi per transaksi.
+- Sanksi mulai berjalan saat siswa menekan Pinjam atau Minta, atau saat mengirim pengajuan. Lamanya 24 jam.
+- Siswa yang masih memegang barang terlambat juga diblokir, tanpa hitung mundur, sampai barangnya diterima.
+
+Penjelasan dari sisi siswa ada di [Terlambat dan sanksi 24 jam](/siswa/terlambat-dan-sanksi/).
+
+## Kalau tidak berhasil
+
+<Galat pesan="Alasan pencabutan wajib diisi." penyebab="Kolom Alasan pencabutan kosong.">
+Tulis alasannya.
+</Galat>
+
+<Galat pesan="Sanksi ini sudah selesai atau sudah dicabut." penyebab="24 jamnya sudah habis, atau sudah dicabut petugas lain.">
+Muat ulang halaman.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

@@ -1,0 +1,105 @@
+---
+/* Kepala halaman depan: logo TJKT dan SMKN 1 Katapang, judul, dan strip port T568B. */
+import { Image } from 'astro:assets';
+import logoTjkt from '../assets/brand/logo-tjkt.png';
+import logoSmk from '../assets/brand/logo-smkn1katapang.png';
+
+/* Urutan warna kabel T568B: putih-oranye, oranye, putih-hijau, biru, putih-biru, hijau, putih-cokelat, cokelat */
+const kabel = [
+	['toolman', true],
+	['toolman', false],
+	['kaprog', true],
+	['siswa', false],
+	['siswa', true],
+	['kaprog', false],
+	['admin', true],
+	['admin', false],
+] as const;
+---
+
+<header class="beranda">
+	<div class="logo">
+		<Image src={logoTjkt} alt="Logo TJKT" height={64} widths={[64, 128]} sizes="64px" loading="eager" />
+		<Image src={logoSmk} alt="Logo SMK Negeri 1 Katapang" height={64} widths={[64, 128]} sizes="64px" loading="eager" />
+	</div>
+	<div class="judul">
+		<h1 id="_top">PAKAT</h1>
+		<p>Panduan memakai PIKAT di bengkel TJKT SMKN 1 Katapang.</p>
+	</div>
+	<div class="kabel" aria-hidden="true">
+		{kabel.map(([w, putih]) => <span data-warna={w} data-putih={putih ? '' : undefined} />)}
+	</div>
+</header>
+
+<style>
+	.beranda {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 0.75rem;
+	}
+	.logo {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+	}
+	.logo :global(img) {
+		height: 3.5rem;
+		width: auto;
+	}
+	h1 {
+		margin: 0;
+		font-size: 2.25rem;
+		font-weight: 800;
+		letter-spacing: 0.02em;
+		line-height: 1;
+		color: var(--ink);
+	}
+	.judul p {
+		margin: 0.35rem 0 0;
+		color: var(--ink-soft);
+		line-height: 1.4;
+		max-width: 40ch;
+	}
+	.kabel {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: repeat(8, 1fr);
+		gap: 4px;
+		max-width: 18rem;
+	}
+	.kabel span {
+		height: 6px;
+		border-radius: 3px;
+		background: var(--warna);
+	}
+	.kabel span[data-putih] {
+		background: repeating-linear-gradient(90deg, var(--warna) 0 5px, #fff 5px 9px);
+		box-shadow: inset 0 0 0 1px var(--warna);
+	}
+	[data-warna='siswa'] { --warna: var(--role-siswa); }
+	[data-warna='toolman'] { --warna: var(--role-toolman); }
+	[data-warna='kaprog'] { --warna: var(--role-kaprog); }
+	[data-warna='admin'] { --warna: var(--role-admin); }
+
+	@media (max-width: 30em) {
+		.beranda {
+			gap: 0.6rem 0.75rem;
+			margin-top: 0.25rem;
+		}
+		.logo {
+			gap: 0.35rem;
+		}
+		.logo :global(img) {
+			height: 2.6rem;
+		}
+		h1 {
+			font-size: 1.85rem;
+		}
+		.judul p {
+			font-size: var(--sl-text-sm);
+			margin-top: 0.2rem;
+		}
+	}
+</style>

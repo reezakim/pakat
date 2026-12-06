@@ -1,0 +1,29 @@
+---
+import Peran from '../Peran.astro';
+import Beranda from '../Beranda.astro';
+const { entry } = Astro.locals.starlightRoute;
+const { title, peran } = entry.data;
+const halamanDepan = entry.data.template === 'splash' && entry.id !== '404';
+---
+
+{
+	halamanDepan ? (
+		<Beranda />
+	) : (
+		<>
+			<h1 id="_top">{title}</h1>
+			{peran && <Peran peran={peran} />}
+		</>
+	)
+}
+
+<style>
+	h1 {
+		margin-top: 1rem;
+		font-size: var(--sl-text-h1);
+		line-height: var(--sl-line-height-headings);
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		color: var(--ink);
+	}
+</style>

@@ -1,0 +1,63 @@
+---
+title: Membuat dan mengubah akun
+description: Membuat akun semua peran, mengubah akun, dan aturan untuk akun Admin sendiri.
+peran: admin
+fakta: ["2.4.2", "1.5", "5.2.9"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Akun dibuat dan diubah di menu <Ui>Pengguna</Ui>. Admin bisa membuat akun untuk semua peran dan mengubah semua kolom, termasuk <Ui>Nama pengguna</Ui> dan <Ui>Peran</Ui>.
+
+<Shot id="38" />
+
+## Tab dan penyaring
+
+Tab: <Ui>Semua</Ui>, <Ui>Siswa</Ui>, <Ui>Toolman</Ui>, <Ui>Kaprog</Ui>, <Ui>Admin</Ui>, dan <Ui>Arsip</Ui>. Semua tab kecuali Arsip hanya berisi akun aktif.
+
+Penyaring kelas berlaku di semua tab: <Ui>Tingkat</Ui>, <Ui>Jurusan</Ui>, <Ui>Rombel</Ui>, dan sakelar <Ui>Kelas belum rapi</Ui>. Rombel boleh dipilih lebih dari satu.
+
+## Membuat akun
+
+<Steps>
+
+1. Tekan <Ui>Buat akun</Ui>.
+
+2. Isi <Ui>Nama</Ui>, <Ui>Nama pengguna</Ui>, dan pilih <Ui>Peran</Ui>.
+
+3. Isi <Ui>Kata sandi</Ui>, minimal 10 karakter.
+
+4. Untuk siswa, isi <Ui>Kelas</Ui>, misalnya XI TKJ 1. Isi <Ui>NIS</Ui> bila ada.
+
+5. Tekan <Ui>Buat</Ui>.
+
+</Steps>
+
+Akun baru wajib mengganti kata sandi saat pertama masuk.
+
+## Mengubah akun
+
+Tekan <Ui>Ubah</Ui> pada baris akun. Bila kata sandi diisi, pemilik akun wajib menggantinya saat masuk.
+
+## Akun Admin sendiri
+
+- Isian kata sandi disembunyikan. Gantinya tertulis <Ui>Kata sandi akun sendiri diganti lewat Profil saya, dengan kata sandi lama.</Ui>
+- Ganti kata sandi sendiri lewat <Ui>Profil saya</Ui>. Baca [Kata sandi](/mulai/kata-sandi/).
+- Admin tidak bisa menurunkan peran akunnya sendiri.
+
+<Shot id="39" />
+
+## Kalau tidak berhasil
+
+<Galat pesan="Anda tidak bisa menurunkan peran akun sendiri." penyebab="Peran akun sendiri diubah menjadi bukan Admin.">
+Minta Admin lain mengubahnya bila memang perlu.
+</Galat>
+
+<Galat pesan="Kelas wajib diisi untuk akun siswa." penyebab="Kolom Kelas kosong untuk akun berperan Siswa.">
+Isi kelas seperti XI TKJ 1.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).

@@ -1,0 +1,25 @@
+---
+import '@astrojs/starlight/style/markdown.css';
+import Membantu from '../Membantu.astro';
+const { entry } = Astro.locals.starlightRoute;
+const { peran, template } = entry.data;
+/* Hanya di artikel: bukan halaman depan (splash) dan bukan 404. */
+const tampilMembantu = template !== 'splash' && entry.id !== '404';
+---
+
+<div class="sl-markdown-content" data-peran={peran}>
+	<slot />
+	{tampilMembantu && <Membantu />}
+</div>
+
+<style>
+	[data-peran] {
+		border-inline-start: 4px solid var(--garis-peran);
+		padding-inline-start: 1rem;
+	}
+	[data-peran='siswa'] { --garis-peran: var(--role-siswa); }
+	[data-peran='toolman'] { --garis-peran: var(--role-toolman); }
+	[data-peran='kaprog'] { --garis-peran: var(--role-kaprog); }
+	[data-peran='admin'] { --garis-peran: var(--role-admin); }
+	[data-peran='semua'] { --garis-peran: var(--rule); }
+</style>

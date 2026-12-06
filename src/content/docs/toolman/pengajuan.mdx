@@ -1,0 +1,45 @@
+---
+title: Daftar Pengajuan
+description: Mencari dan membuka transaksi Pinjam dan Minta di menu Pengajuan.
+peran: toolman
+fakta: ["2.4.6"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Menu <Ui>Pengajuan</Ui> berisi semua transaksi Pinjam dan Minta. Pakai menu ini untuk mencari transaksi lama atau melihat riwayat lengkap satu transaksi.
+
+Untuk pekerjaan harian, pakai [Meja Toolman](/toolman/meja-toolman/).
+
+<Shot id="31" />
+
+## Tab
+
+<Ui>Semua</Ui>, <Ui>Perlu persetujuan</Ui>, <Ui>Siap diambil</Ui>, <Ui>Sedang dipinjam</Ui>, <Ui>Terlambat</Ui>, dan <Ui>Perlu tindak lanjut</Ui>. Setiap tab menampilkan jumlahnya.
+
+## Penyaring
+
+Penyaring yang tersedia antara lain <Ui>Status</Ui>, <Ui>Jenis</Ui>, <Ui>Siswa</Ui>, <Ui>Kelas</Ui>, <Ui>Barang</Ui>, <Ui>Disetujui oleh</Ui>, <Ui>Terlambat saat dikembalikan</Ui>, <Ui>Pernah rusak</Ui>, <Ui>Setelah batas jam</Ui>, dan <Ui>Nomor inventaris</Ui>.
+
+Penyaring <Ui>Waktu kembali</Ui> punya pilihan <Ui>Hari ini</Ui>, <Ui>24 jam ke depan</Ui>, dan <Ui>Terlambat</Ui>.
+
+Tekan <Ui>Hapus filter</Ui> untuk mengosongkan penyaring.
+
+## Detail transaksi
+
+Tekan <Ui>Lihat</Ui> pada baris transaksi. Detailnya punya tiga bagian:
+
+- <Ui>Pengajuan</Ui>: waktu diajukan, waktu kembali yang diminta dan disetujui, siapa yang menyetujui, dan alasan penolakan.
+- <Ui>Tambah waktu</Ui>: status, alasan siswa, waktu kembali sebelumnya, yang diminta, dan yang baru.
+- <Ui>Barang</Ui>: unit atau jumlah, status, batas jam, waktu diterima kembali, hasil pemeriksaan, dan riwayat kerusakan.
+
+Di atas detail ada tombol sesuai status: <Ui>Tinjau</Ui>, <Ui>Serahkan</Ui>, atau <Ui>Terima kembali</Ui>.
+
+<Shot id="32" />
+
+## Kalau tidak berhasil
+
+Arti pesan merah ada di [Cari pesan galat](/rujukan/pesan/).

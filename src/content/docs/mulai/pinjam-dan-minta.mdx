@@ -1,0 +1,42 @@
+---
+title: Pinjam dan Minta, apa bedanya
+description: Pinjam untuk barang yang dikembalikan, Minta untuk bahan habis pakai yang tidak dikembalikan.
+peran: semua
+fakta: ["3.1", "4.1", "4.6"]
+---
+
+import Ui from '../../../components/Ui.astro';
+
+Pinjam dipakai untuk barang yang wajib dikembalikan. Minta dipakai untuk bahan habis pakai yang tidak dikembalikan.
+
+Keduanya ada di menu <Ui>Katalog</Ui>, sebagai dua tab: <Ui>Pinjam</Ui> dan <Ui>Minta</Ui>.
+
+## Perbandingan
+
+| | Pinjam | Minta |
+|---|---|---|
+| Contoh barang | Router Mikrotik 951 hAP, Laptop Acer, Tang Crimping, LAN Tester | Connector RJ45 |
+| Dihitung per | Unit, dengan nomor inventaris | Jumlah, dengan satuan |
+| Dikembalikan | Ya, ke Toolman | Tidak |
+| Waktu kembali | Wajib diisi | Tidak ada |
+| Batas | 1 unit per jenis barang untuk setiap siswa | Stok tersedia, dan batas per permintaan bila ada |
+| Nomor transaksi | Diawali PJM | Diawali PMT |
+| Selesai saat | Barang diterima kembali dan diperiksa | Barang diserahkan |
+
+## Pinjam
+
+Kamu memilih barang, mengisi tujuan dan waktu kembali, lalu menunggu persetujuan Toolman. Toolman memilih unitnya, menyerahkan barang, lalu menerima dan memeriksanya saat kamu kembalikan.
+
+Bila terlambat mengembalikan, kamu kena sanksi 24 jam. Baca [Mengajukan pinjaman](/siswa/pinjam/).
+
+## Minta
+
+Kamu memilih bahan dan mengisi jumlah yang dibutuhkan. Toolman menentukan jumlah yang diberikan, bisa sama atau lebih sedikit.
+
+Stok baru berkurang saat barang diserahkan. Baca [Meminta bahan habis pakai](/siswa/minta/).
+
+## Yang berlaku untuk keduanya
+
+- Satu keranjang paling banyak 20 barang.
+- Selama kena sanksi, kamu tidak bisa Pinjam dan tidak bisa Minta.
+- Semua pengajuan bisa dipantau di <Ui>Pinjaman saya</Ui>.

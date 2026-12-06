@@ -1,0 +1,72 @@
+---
+title: Semua status
+description: Arti setiap status di PIKAT, untuk peminjaman, tambah waktu, sanksi, kerusakan, dan aset.
+peran: semua
+fakta: ["3.2", "3.3"]
+---
+
+import Ui from '../../../components/Ui.astro';
+import PenjelasStatus from '../../../components/PenjelasStatus.astro';
+
+Setiap transaksi Pinjam dan Minta punya satu status yang menunjukkan sampai mana prosesnya. Status lain di halaman ini dipakai untuk tambah waktu, sanksi, kerusakan, dan aset.
+
+## Status peminjaman
+
+<PenjelasStatus />
+
+| Status | Artinya | Yang bertindak berikutnya |
+|---|---|---|
+| <Ui>Menunggu persetujuan</Ui> | Sudah diajukan siswa, belum diputuskan Toolman. | Toolman meninjau. |
+| <Ui>Disetujui, siap diambil</Ui> | Disetujui. Pinjam: unit sudah dipilih. Minta: jumlah sudah ditetapkan. Barang belum diserahkan. | Siswa datang mengambil, Toolman menyerahkan. |
+| <Ui>Ditolak</Ui> | Ditolak Toolman dengan alasan. | Siswa membaca alasannya. |
+| <Ui>Sedang dipinjam</Ui> | Minimal satu unit sudah diserahkan dan belum diterima kembali. | Siswa mengembalikan barang. |
+| <Ui>Diterima, belum diperiksa</Ui> | Semua unit sudah diterima Toolman, minimal satu belum diperiksa. | Toolman memeriksa. |
+| <Ui>Perlu tindak lanjut</Ui> | Semua unit sudah diperiksa, minimal satu rusak dan kasusnya belum selesai. | Toolman meneruskan ke Kaprog, lalu Kaprog atau Admin menindaklanjuti. |
+| <Ui>Selesai</Ui> | Pinjam: semua unit diperiksa layak atau kasusnya selesai. Minta: barang sudah diserahkan. | Tidak ada. |
+
+Status setiap unit memakai label yang sama. Pada Minta, barang yang diberi jumlah 0 berstatus <Ui>Ditolak</Ui>, walau transaksinya disetujui.
+
+Dua status lain ada di daftar tetapi jarang terlihat, karena alur sekarang tidak memakainya: <Ui>Menunggu pemeriksaan</Ui> sebagai status transaksi, dan <Ui>Dibatalkan</Ui>.
+
+## Status tambah waktu
+
+| Status | Artinya |
+|---|---|
+| <Ui>Menunggu keputusan</Ui> | Siswa sudah mengajukan, Toolman belum memutuskan. Waktu kembali lama tetap berlaku. |
+| <Ui>Disetujui</Ui> | Waktu kembali berubah menjadi waktu kembali baru. |
+| <Ui>Ditolak</Ui> | Waktu kembali tetap. Transaksi itu tidak bisa mengajukan tambah waktu lagi. |
+
+## Status sanksi
+
+| Status | Artinya |
+|---|---|
+| <Ui>Menunggu dimulai</Ui> | Sudah tercatat, tetapi belum berjalan. |
+| <Ui>Berjalan</Ui> | 24 jamnya sedang dihitung. |
+| <Ui>Selesai</Ui> | 24 jam sudah habis. |
+| <Ui>Dicabut</Ui> | Dicabut petugas sebelum habis. |
+
+## Status kasus kerusakan
+
+| Status | Artinya |
+|---|---|
+| <Ui>Belum diteruskan</Ui> | Dicatat Toolman, belum dikirim ke Kaprog. Belum tampil di menu Tindak lanjut. |
+| <Ui>Menunggu Kaprog</Ui> | Sudah diteruskan Toolman. |
+| <Ui>Siswa sudah dikirimi pesan</Ui> | Kaprog atau Admin sudah mengirim minimal satu pesan ke siswa. |
+| <Ui>Sudah diperbaiki</Ui> | Kondisi aset sudah dikembalikan ke Baik atau Kurang baik. |
+| <Ui>Ditutup tanpa perbaikan</Ui> | Ditutup Kaprog atau Admin dengan alasan. Aset tidak dapat dipakai. |
+
+## Kondisi aset
+
+<Ui>Baik</Ui>, <Ui>Kurang baik</Ui>, <Ui>Rusak berat</Ui>, dan <Ui>Belum diperiksa</Ui>. Hanya kondisi Baik dan Kurang baik yang bisa dipinjam.
+
+## Status operasional aset
+
+<Ui>Tersedia</Ui>, <Ui>Sedang dipinjam</Ui>, <Ui>Menunggu pemeriksaan</Ui>, <Ui>Sedang diisi daya</Ui>, <Ui>Dalam perbaikan</Ui>, <Ui>Tidak dapat dipakai</Ui>, dan <Ui>Terpasang tetap, tidak dipinjamkan</Ui>. Hanya unit berstatus Tersedia yang bisa dipilih untuk pengajuan.
+
+## Lainnya
+
+| Kelompok | Label |
+|---|---|
+| Hasil pemeriksaan | <Ui>Layak, kembali tersedia</Ui>, <Ui>Rusak, perlu tindak lanjut</Ui> |
+| Pergerakan stok | <Ui>Stok awal</Ui>, <Ui>Tambah stok</Ui>, <Ui>Diserahkan</Ui>, <Ui>Koreksi</Ui> |
+| Cara pencatatan barang | <Ui>Per unit</Ui>, <Ui>Per jumlah</Ui> |

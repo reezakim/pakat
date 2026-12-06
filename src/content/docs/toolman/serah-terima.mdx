@@ -1,0 +1,54 @@
+---
+title: Menyerahkan barang
+description: Menyerahkan barang Pinjam atau Minta yang sudah disetujui saat siswa datang mengambil.
+peran: toolman
+fakta: ["2.2.4", "5.2.3"]
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Ui from '../../../components/Ui.astro';
+import Shot from '../../../components/Shot.astro';
+import Galat from '../../../components/Galat.astro';
+
+Saat siswa datang mengambil, tekan <Ui>Serahkan</Ui> di antrean <Ui>Siap diambil</Ui>, lalu tekan <Ui>Serahkan</Ui> lagi di jendelanya. Untuk Pinjam, waktu ini juga mencatat kondisi setiap unit.
+
+## Langkah
+
+<Steps>
+
+1. Di antrean <Ui>Siap diambil</Ui>, tekan <Ui>Serahkan</Ui> pada pengajuan siswa itu. Tombol yang sama ada di detail <Ui>Pengajuan</Ui>.
+
+2. Jendela <Ui>Serahkan barang</Ui> menampilkan ringkasan pengajuan. Cocokkan nomor inventaris dengan barang yang diserahkan.
+
+3. Bila perlu, isi catatan. Untuk Pinjam: <Ui>Catatan kondisi awal (opsional)</Ui>. Untuk Minta: <Ui>Catatan (opsional)</Ui>.
+
+4. Tekan <Ui>Serahkan</Ui>.
+
+</Steps>
+
+<Shot id="23" />
+
+## Setelah itu
+
+Muncul notifikasi <Ui>Barang diserahkan</Ui>.
+
+- **Pinjam**: status transaksi menjadi <Ui>Sedang dipinjam</Ui>. Asetnya juga berstatus Sedang dipinjam. Kondisi setiap unit saat ini ikut tersimpan.
+- **Minta**: stok langsung berkurang dan status transaksi menjadi <Ui>Selesai</Ui>.
+
+## Kalau tidak berhasil
+
+Kelayakan unit diperiksa ulang saat serah terima. Bila ada unit yang tidak layak, pesannya berisi nomor inventaris dan alasannya.
+
+<Galat pesan="PIKAT-NET-004: Unit ini tidak bisa dipinjam: dalam perbaikan." penyebab="Unit berubah menjadi tidak layak sejak pengajuan disetujui.">
+Periksa unit itu di menu <Ui>Aset</Ui>. Sampaikan ke siswa bahwa barang belum bisa diserahkan.
+</Galat>
+
+<Galat pesan="Stok Connector RJ45 tidak cukup, sisa 12." penyebab="Saldo stok lebih kecil dari jumlah yang disetujui.">
+Tambah stok bila barangnya ada, atau periksa saldo dengan Koreksi. Baca [Mengelola stok bahan](/toolman/stok/).
+</Galat>
+
+<Galat pesan="Transaksi ini tidak sedang menunggu diambil. Status saat ini: Sedang dipinjam." penyebab="Transaksi sudah diserahkan, mungkin oleh petugas lain.">
+Muat ulang halaman.
+</Galat>
+
+Pesan lain ada di [Cari pesan galat](/rujukan/pesan/).
